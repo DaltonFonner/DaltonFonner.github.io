@@ -1,5 +1,17 @@
 {
   "enabled": true,
+  "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
+  "wallet_sol": 0.1416,
+  "banked_pnl": 0,
+  "today_pnl": 0,
+  "positions": [
+    {
+      "symbol": "US.CUBA",
+      "change_pct": 14.1,
+      "cost": 1.0
+    }
+  ],
+  "closed": [],
   "live_pnl": 0,
   "wins": 0,
   "losses": 0,
@@ -20,5 +32,5 @@
     "closed": 0,
     "wins": 0
   },
-  "updated": "Dec 28 02:19 AM ET"
+  "updated": "Dec 28 02:20 AM ET"
 }
