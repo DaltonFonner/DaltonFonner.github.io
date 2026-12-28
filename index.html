@@ -199,7 +199,7 @@ function renderBankProgress(){
   $("bankTo").textContent = money(bankTrigger);
 }
 
-fetch("data.json").then(r => r.json()).then(d => {
+fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   walletSol = d.wallet_sol || 0;
   $("walletSol").textContent = walletSol.toFixed(4) + " SOL";
   $("walletAddr").textContent = d.wallet || "—";
@@ -254,11 +254,16 @@ fetch("data.json").then(r => r.json()).then(d => {
        <span class="v ${cls(t.change_pct)}">${t.change_pct>=0?"+":""}${t.change_pct.toFixed(1)}%<br>
        <small style="color:var(--muted)">liq $${Number(t.liq).toLocaleString()}</small></span></div>`).join("");
 
-  // History
+  // History: open positions first (latest trade), then closed
+  let hist = "";
+  const blp = d.btc_live && d.btc_live.position;
+  if (blp) hist += `<div class="row"><span>₿ <b>BTC live BUY</b> $${blp.cost_usd.toFixed(2)} @ $${Number(blp.entry_btc).toLocaleString()}<br><small style="color:var(--muted)">OPEN · bank half at $${Number(blp.bank_trigger).toLocaleString()}</small></span><span class="v">open</span></div>`;
+  (d.positions||[]).forEach(p => { hist += `<div class="row"><span>$${p.symbol}<br><small style="color:var(--muted)">OPEN meme position</small></span><span class="v ${cls(p.change_pct)}">${p.change_pct>=0?"+":""}${p.change_pct}%</span></div>`; });
   if (d.closed && d.closed.length)
-    $("history").innerHTML = d.closed.map(t =>
+    hist += d.closed.map(t =>
       `<div class="row"><span>$${t.symbol}<br><small style="color:var(--muted)">${t.reason||""}</small></span>
        <span class="v ${cls(t.pnl)}">${fmt(t.pnl)}</span></div>`).join("");
+  if (hist) $("history").innerHTML = hist;
 
   renderWallet(); renderBankProgress();
 }).catch(() => { $("updated").textContent = "Snapshot unavailable — open via Telegram /app"; });
