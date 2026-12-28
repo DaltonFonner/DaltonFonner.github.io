@@ -37,7 +37,81 @@
   "btc": {
     "equity": 100.3059,
     "trend": "up",
-    "holding": true
+    "holding": true,
+    "entry": 48359.92,
+    "equity_9": 9.0275,
+    "banked_half": false,
+    "closed": 0
+  },
+  "btc_live": {
+    "armed": true,
+    "trade_usd": 5.0,
+    "position": {
+      "entry_btc": 48518.95,
+      "cost_usd": 4.86,
+      "banked_half": false,
+      "banked_usd": null,
+      "opened_at": "2026-12-28T17:37:51.341540+00:00",
+      "bank_trigger": 51064
+    },
+    "closed_count": 0,
+    "closed_pnl": 0,
+    "last_signal": {
+      "price": 48518.95,
+      "ema75": 48916.11,
+      "ema300": 47855.97,
+      "rsi": 44.37,
+      "trend_up": true
+    }
+  },
+  "early": [
+    {
+      "symbol": "WRAW",
+      "proj_score": 89.2,
+      "change_pct": -28.6,
+      "liq": 5018,
+      "dangers": []
+    },
+    {
+      "symbol": "FCR",
+      "proj_score": 86.2,
+      "change_pct": 0.0,
+      "liq": 94430,
+      "dangers": [
+        "Large Amount of LP Unlocked"
+      ]
+    },
+    {
+      "symbol": "GPRO",
+      "proj_score": 85.8,
+      "change_pct": 0.0,
+      "liq": 27262,
+      "dangers": [
+        "Large Amount of LP Unlocked"
+      ]
+    },
+    {
+      "symbol": "TRAPCITY",
+      "proj_score": 83.2,
+      "change_pct": 0.0,
+      "liq": 15445,
+      "dangers": [
+        "Large Amount of LP Unlocked"
+      ]
+    },
+    {
+      "symbol": "TRUMPVZLA",
+      "proj_score": 82.1,
+      "change_pct": 0.0,
+      "liq": 10504,
+      "dangers": [
+        "Top 10 holders high ownership"
+      ]
+    }
+  ],
+  "drift": {
+    "fills": 1,
+    "avg_adverse_pct": 0.116
   },
   "scalp": {
     "equity": 7.48,
@@ -45,5 +119,5 @@
     "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 12:53 PM ET"
+  "updated": "Dec 28 12:54 PM ET"
 }
