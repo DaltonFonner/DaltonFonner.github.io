@@ -3,277 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Personal Trading Bot</title>
+<title>Ziggy//Scanner</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff;
-         background: radial-gradient(120% 60% at 50% 0%, #14532d 0%, #052e16 45%, #02120a 100%);
-         min-height: 100vh; padding: 16px 14px 110px; }
-  .topbar { display: flex; gap: 10px; align-items: stretch; margin-bottom: 14px; }
-  .dotbox { width: 58px; border-radius: 16px; background: rgba(163,230,53,.08);
-            border: 1px solid rgba(163,230,53,.35); display: flex; align-items: center; justify-content: center; }
-  .dot { width: 18px; height: 18px; border-radius: 50%; background: #a3e635;
-         box-shadow: 0 0 18px #a3e635; animation: pulse 1.6s infinite; }
-  @keyframes pulse { 50% { opacity: .45; } }
-  .iconbtn { width: 58px; border-radius: 16px; background: #000; border: 1px solid rgba(255,255,255,.12);
-             color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; }
-  .menu { flex: 1; border: none; border-radius: 16px; background: #bef264; color: #0a1f0a;
-          font-size: 19px; font-weight: 900; letter-spacing: 1px; cursor: pointer;
-          box-shadow: 0 6px 24px rgba(163,230,53,.35); }
-  .banner { display: flex; align-items: center; gap: 14px; border-radius: 20px; padding: 16px;
-            background: linear-gradient(90deg, rgba(22,101,52,.85), rgba(20,83,45,.55));
-            border: 1px solid rgba(163,230,53,.4); margin-bottom: 14px; }
-  .shield { width: 52px; height: 52px; border-radius: 14px; flex: none; font-size: 26px;
-            background: linear-gradient(135deg, #a3e635, #22c55e);
-            display: flex; align-items: center; justify-content: center; }
-  .banner h2 { font-size: 20px; } .banner p { color: #bbf7d0; font-size: 13px; margin-top: 2px; }
-  .livedot { color: #a3e635; }
-  .card { border-radius: 20px; padding: 18px; margin-bottom: 14px;
-          background: rgba(4,32,18,.72); border: 1px solid rgba(163,230,53,.28); }
-  .split { display: flex; justify-content: space-between; align-items: flex-start; }
-  .label { color: #d9f99d; font-size: 14px; opacity: .85; }
-  .big { font-size: 40px; font-weight: 800; margin: 4px 0; }
-  .sub { color: #a7c4ae; font-size: 13px; }
-  .today { text-align: right; } .today .amt { font-size: 28px; font-weight: 800; color: #a3e635; }
-  .chip { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 8px;
-          background: rgba(163,230,53,.16); color: #bef264; font-weight: 700; font-size: 13px; }
-  .divider { height: 1px; background: rgba(255,255,255,.12); margin: 16px 0; }
-  .claim { border: none; border-radius: 14px; padding: 15px 22px; font-size: 16px; font-weight: 800;
-           background: linear-gradient(90deg, #65a30d, #84cc16); color: #0a1f0a; cursor: pointer; }
-  .dw { display: flex; gap: 10px; margin-bottom: 14px; }
-  .deposit { flex: 1.1; border: none; border-radius: 16px; padding: 18px 0; font-size: 18px;
-             font-weight: 800; background: #bef264; color: #0a1f0a; cursor: pointer;
-             box-shadow: 0 6px 24px rgba(163,230,53,.3); }
-  .withdraw { flex: 1; border-radius: 16px; padding: 12px 0; background: rgba(4,32,18,.8);
-              border: 1px solid rgba(163,230,53,.35); color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
-  .withdraw small { display: block; color: #a7c4ae; font-weight: 400; font-size: 11px; margin-top: 2px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .stat { border-radius: 16px; padding: 14px; background: rgba(4,32,18,.72);
-          border: 1px solid rgba(163,230,53,.22); }
-  .stat .k { color: #a7c4ae; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
-  .stat .v { font-size: 24px; font-weight: 800; margin-top: 4px; }
-  .stat .s { color: #a7c4ae; font-size: 12px; margin-top: 2px; }
-  .pos { color: #a3e635; } .neg { color: #f87171; }
-  .row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 15px;
-         border-bottom: 1px solid rgba(255,255,255,.08); }
-  .row:last-child { border-bottom: none; } .row .k { color: #a7c4ae; }
-  h3 { font-size: 17px; margin-bottom: 8px; }
-  .controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .ctl { padding: 14px 0; border-radius: 14px; border: 1px solid rgba(163,230,53,.35);
-         background: rgba(4,32,18,.8); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
-  .ctl.danger { border-color: rgba(248,113,113,.5); color: #fca5a5; }
-  canvas { width: 100%; height: 170px; display: block; }
-  .nav { position: fixed; left: 10px; right: 10px; bottom: 12px; display: flex; gap: 8px; }
-  .nav button { flex: 1; border: none; border-radius: 16px; padding: 12px 0 9px; cursor: pointer;
-                background: rgba(6,40,22,.94); color: #a7c4ae; font-size: 11px; font-weight: 700;
-                border: 1px solid rgba(163,230,53,.18); }
-  .nav button .ic { display: block; font-size: 20px; margin-bottom: 3px; }
-  .nav button.active { background: #bef264; color: #0a1f0a; }
-  .hidden { display: none; }
-  .foot { text-align: center; color: #7d9b86; font-size: 11px; margin-top: 6px; }
-  input[type=range] { width: 100%; accent-color: #a3e635; margin: 10px 0; }
-  .addr { word-break: break-all; font-size: 12px; color: #bef264; background: rgba(0,0,0,.35);
-          padding: 10px; border-radius: 10px; margin-top: 8px; }
+  :root{
+    --bg:#0b0e13; --card:#141a22; --card2:#1a222d; --line:#232e3c;
+    --text:#eef2f6; --muted:#8b98a8; --btc:#f7931a; --green:#34d399;
+    --red:#f87171; --amber:#fbbf24; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);
+       color:var(--text);min-height:100vh;padding:18px 16px 96px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .logo{font-size:21px;font-weight:900;letter-spacing:.3px}
+  .logo span{color:var(--btc)}
+  .status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);
+          background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);
+       box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+  .dot.off{background:var(--red);box-shadow:0 0 10px var(--red);animation:none}
+  @keyframes pulse{50%{opacity:.4}}
+  .updated{font-size:12px;color:var(--muted);margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px;margin-bottom:14px}
+  .card.hero{border-color:rgba(247,147,26,.45);
+             background:linear-gradient(160deg,#1d1710 0%,var(--card) 55%)}
+  .card h2{font-size:13px;font-weight:800;letter-spacing:1.4px;color:var(--muted);
+           text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  .badge{font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:999px;
+         background:rgba(247,147,26,.16);color:var(--btc);text-transform:none}
+  .badge.green{background:rgba(52,211,153,.14);color:var(--green)}
+  .badge.grey{background:var(--card2);color:var(--muted)}
+  .price{font-size:38px;font-weight:900;line-height:1.05}
+  .price small{font-size:15px;color:var(--muted);font-weight:700}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+       padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .row:last-child{border-bottom:none;padding-bottom:0}
+  .row .k{color:var(--muted)}
+  .row .v{font-weight:750;text-align:right}
+  .pos{color:var(--green)} .neg{color:var(--red)} .warn{color:var(--amber)}
+  .progress{height:8px;border-radius:99px;background:var(--card2);margin:12px 0 6px;overflow:hidden}
+  .progress i{display:block;height:100%;border-radius:99px;
+              background:linear-gradient(90deg,var(--btc),var(--amber));width:0;transition:width .6s}
+  .progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  canvas{width:100%;height:130px;display:block;margin-top:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .stat .k{font-size:11px;font-weight:800;letter-spacing:1.1px;color:var(--muted)}
+  .stat .v{font-size:23px;font-weight:850;margin-top:4px}
+  .stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .score{font-weight:900;color:var(--btc)}
+  .danger{font-size:12px;color:var(--amber)}
+  .empty{color:var(--muted);font-size:14px;padding:6px 0}
+  .controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .ctl{padding:13px 0;border-radius:14px;border:1px solid var(--line);background:var(--card2);
+       color:var(--text);font-weight:800;font-size:14px;cursor:pointer}
+  .ctl:active{transform:scale(.97)}
+  .ctl.danger{border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6;margin-top:4px}
+  nav{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:6px;
+      background:rgba(20,26,34,.96);border:1px solid var(--line);border-radius:18px;padding:6px}
+  nav button{flex:1;border:none;background:none;color:var(--muted);font-size:11px;font-weight:750;
+             padding:8px 0 6px;border-radius:13px;cursor:pointer}
+  nav button .ic{display:block;font-size:19px;margin-bottom:2px}
+  nav button.active{background:var(--card2);color:var(--text)}
+  .hidden{display:none}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="dotbox"><div class="dot"></div></div>
-  <div class="iconbtn">🎧</div>
-  <div class="iconbtn" style="font-size:15px;font-weight:800">EN</div>
-  <button class="menu" onclick="show('controls')">☰ MENU</button>
-</div>
 
+<header>
+  <div class="logo">Ziggy<span>//</span>Scanner</div>
+  <div class="status"><span class="dot" id="liveDot"></span><span id="liveText">connecting…</span></div>
+</header>
+<div class="updated" id="updated">Loading snapshot…</div>
+
+<!-- HOME -->
 <section id="page-home">
-  <div class="banner">
-    <div class="shield">🛡️</div>
-    <div><h2>AI Bot is Trading <span class="livedot">●</span></h2>
-    <p id="bannerSub">Your bot is working automatically 24/7</p></div>
-  </div>
-
-  <div class="card">
-    <div class="split">
-      <div><div class="label">Total Balance</div><div class="big" id="balance">$—</div>
-      <div class="sub">Your funds are working</div></div>
-      <div class="today"><div class="label">Today's Profit</div>
-      <div class="amt" id="todayPnl">+$0.00</div><span class="chip" id="todayChip">banked</span></div>
+  <div class="card hero">
+    <h2>₿ BTC Swing · Main Engine <span class="badge" id="btcBadge">—</span></h2>
+    <div class="price" id="btcPrice">$— <small>BTC/USD live</small></div>
+    <canvas id="chart" width="700" height="260"></canvas>
+    <div id="btcLiveBody"><div class="empty">Loading position…</div></div>
+    <div class="progress" id="bankBarWrap" style="display:none"><i id="bankBar"></i></div>
+    <div class="progress-label" id="bankLabel" style="display:none">
+      <span id="bankFrom"></span><span>bank half →</span><span id="bankTo"></span>
     </div>
-    <div class="divider"></div>
-    <div class="split" style="align-items:center">
-      <div><div class="label">Available Profit</div><div class="big" style="font-size:30px" id="banked">$0</div></div>
-      <button class="claim" onclick="act('/status')">Claim Profit 👛</button>
-    </div>
-    <div class="sub" style="text-align:right;margin-top:6px">Banked by selling half at +30%</div>
-  </div>
-
-  <div class="dw">
-    <button class="deposit" onclick="show('deposit')">Deposit</button>
-    <button class="withdraw" onclick="show('deposit')">Withdraw<small>Anytime — ask Ziggy</small></button>
+    <div class="row"><span class="k">Paper engine</span><span class="v" id="btcPaper">—</span></div>
+    <div class="row"><span class="k">Rules v1.0</span><span class="v">bank half +5% net · ATR stop · trend exit</span></div>
   </div>
 
   <div class="grid">
-    <div class="stat"><div class="k">BOT BALANCE</div><div class="v" id="solBal">— SOL</div><div class="s">available for trading</div></div>
-    <div class="stat"><div class="k">TOTAL P&amp;L</div><div class="v pos" id="totalPnl">+$0.00</div><div class="s">banked, real money</div></div>
-    <div class="stat"><div class="k">WIN RATE</div><div class="v pos" id="winRate">—</div><div class="s" id="wl">0W / 0L</div></div>
-    <div class="stat"><div class="k">TOTAL TRADES</div><div class="v" id="trades">0</div><div class="s" id="lastScan">scanning…</div></div>
+    <div class="stat"><div class="k">WALLET</div><div class="v" id="walletUsd">—</div><div class="s" id="walletSol">— SOL</div></div>
+    <div class="stat"><div class="k">MEME P&amp;L</div><div class="v" id="memePnl">—</div><div class="s" id="memeWl">real, banked</div></div>
+    <div class="stat"><div class="k">DRIFT</div><div class="v" id="drift">—</div><div class="s">avg adverse slippage</div></div>
+    <div class="stat"><div class="k">SCALP PAPER</div><div class="v" id="scalpEq">—</div><div class="s">fake money test</div></div>
   </div>
-
-  <div class="card"><h3>Open Positions</h3><div id="positions"><div class="row"><span class="k">None — scanning</span></div></div></div>
 
   <div class="card">
-    <div class="split"><h3>₿ BTC/USD</h3><span class="chip" id="btcPrice">loading…</span></div>
-    <canvas id="chart" width="700" height="340"></canvas>
-    <div class="row"><span class="k">BTC paper bot</span><span id="btcPaper">—</span></div>
-    <div class="row"><span class="k">Scalp paper bot</span><span id="scalpPaper">—</span></div>
+    <h2>🧪 Meme Experiment <span class="badge grey">capped</span></h2>
+    <div id="memeBody"><div class="empty">Loading…</div></div>
+    <div class="note">+15% sell-all · -15% stop · anti-rug gate · $2/day loss cap. Small on purpose until the edge is proven.</div>
   </div>
 </section>
 
+<!-- WATCH -->
+<section id="page-watch" class="hidden">
+  <div class="card">
+    <h2>👀 Early-Launch Watchlist <span class="badge grey">paper only</span></h2>
+    <div id="earlyBody"><div class="empty">Nothing tracked yet.</div></div>
+    <div class="note">Projection score from launch health + RugCheck dangers. Watching only — no buys. Graded after 24h to learn if the score predicts anything.</div>
+  </div>
+</section>
+
+<!-- TRADES -->
 <section id="page-trades" class="hidden">
-  <div class="card"><h3>Trade History</h3><div id="history"><div class="row"><span class="k">No closed trades yet — first bank at +30%</span></div></div></div>
-  <div class="card"><h3>Rules</h3>
-    <div class="row"><span class="k">Positions</span><span>2 × $1</span></div>
-    <div class="row"><span class="k">Bank</span><span>sell 50% at +30%</span></div>
-    <div class="row"><span class="k">Trailing</span><span>25% + profit floor</span></div>
-    <div class="row"><span class="k">Stop-loss</span><span>-15%</span></div>
-    <div class="row"><span class="k">Daily loss cap</span><span>$2</span></div>
+  <div class="card">
+    <h2>Recent Trades</h2>
+    <div id="history"><div class="empty">No closed trades yet.</div></div>
+  </div>
+  <div class="card">
+    <h2>How profit is taken</h2>
+    <div class="row"><span class="k">BTC stage 1</span><span class="v">bank half at +5% net of fees</span></div>
+    <div class="row"><span class="k">BTC stage 2</span><span class="v">rest rides trend / ATR stop</span></div>
+    <div class="row"><span class="k">Meme coins</span><span class="v">+15% sell everything (they rug)</span></div>
+    <div class="row"><span class="k">Edge formula</span><span class="v">win% × avg win − loss% × avg loss − fees</span></div>
   </div>
 </section>
 
-<section id="page-calc" class="hidden">
-  <div class="card"><h3>🧮 Profit Calculator</h3>
-    <div class="sub">What banking half at +30% does over time. Honest math — no promised daily %.</div>
-    <div class="row"><span class="k">Bankroll</span><span id="calcBank">$9</span></div>
-    <input type="range" id="bankRange" min="9" max="500" value="9">
-    <div class="row"><span class="k">Trades</span><span id="calcTrades">20</span></div>
-    <input type="range" id="tradeRange" min="5" max="100" value="20">
-    <div class="divider"></div>
-    <div class="row"><span class="k">Median outcome (sim)</span><span id="calcMedian">—</span></div>
-    <div class="row"><span class="k">Chance of profit</span><span id="calcProb">—</span></div>
-    <div class="sub">From 20,000 simulated runs of the bot's actual rules. Past sim ≠ future profit.</div>
-  </div>
-</section>
-
-<section id="page-deposit" class="hidden">
-  <div class="card"><h3>Deposit SOL</h3>
-    <div class="sub">Send SOL (Solana network) to the bot wallet. Only money you can afford to lose.</div>
-    <div class="addr" id="walletAddr">—</div>
-    <button class="deposit" style="width:100%;margin-top:12px" onclick="copyAddr()">Copy Address</button>
-  </div>
-  <div class="card"><h3>Withdraw</h3>
-    <div class="sub">Your money, your wallet — withdrawals go back to your Coinbase/Phantom whenever you say. Tap below and Ziggy handles it with you.</div>
-    <button class="withdraw" style="width:100%;margin-top:12px" onclick="act('/status')">Request Withdrawal</button>
-  </div>
-</section>
-
+<!-- CONTROLS -->
 <section id="page-controls" class="hidden">
-  <div class="card"><h3>Bot Controls</h3><div class="sub">Only your Telegram account can run these.</div></div>
-  <div class="controls">
-    <button class="ctl" onclick="act('/scan')">🔍 Scan</button>
-    <button class="ctl" onclick="act('/status')">📊 Status</button>
-    <button class="ctl" onclick="act('/card')">🛸 Card</button>
-    <button class="ctl" onclick="act('/enable')">▶️ Enable</button>
-    <button class="ctl" onclick="act('/disable')">⏸ Pause</button>
-    <button class="ctl danger" onclick="act('/stop')">🛑 Kill</button>
+  <div class="card">
+    <h2>Controls</h2>
+    <div class="controls">
+      <button class="ctl" onclick="act('/status')">📊 Status</button>
+      <button class="ctl" onclick="act('/btc')">₿ BTC</button>
+      <button class="ctl" onclick="act('/btclive')">🎯 BTC Live</button>
+      <button class="ctl" onclick="act('/scan')">🔍 Scan</button>
+      <button class="ctl" onclick="act('/early')">👀 Early</button>
+      <button class="ctl" onclick="act('/edge')">📐 Edge</button>
+      <button class="ctl" onclick="act('/drift')">📏 Drift</button>
+      <button class="ctl" onclick="act('/disable')">⏸ Pause</button>
+      <button class="ctl danger" onclick="act('/stop')">🛑 Kill</button>
+    </div>
+    <div class="note">Commands run in Telegram and only from Dalton's account. Arming/disarming BTC live: <b>/btclive on 5</b> · <b>/btclive off</b>.</div>
+  </div>
+  <div class="card">
+    <h2>Bot Wallet</h2>
+    <div class="note" id="walletAddr" style="word-break:break-all">—</div>
+    <div class="note">Deposit SOL on Solana network only. Only money you can afford to lose.</div>
   </div>
 </section>
 
-<div class="foot" id="updated">Real trades only · no guaranteed daily %</div>
+<div class="foot">Real numbers only · no guaranteed profit · snapshot data, prices live<br>
+Trading can lose money. Past/simulated results don't promise future returns.</div>
 
-<nav class="nav">
-  <button data-page="trades" onclick="show('trades')"><span class="ic">🚀</span>Trades</button>
-  <button data-page="calc" onclick="show('calc')"><span class="ic">🧮</span>Calculator</button>
+<nav>
   <button data-page="home" class="active" onclick="show('home')"><span class="ic">🏠</span>Home</button>
-  <button data-page="deposit" onclick="show('deposit')"><span class="ic">👛</span>Wallet</button>
-  <button data-page="controls" onclick="show('controls')"><span class="ic">👤</span>Controls</button>
+  <button data-page="watch" onclick="show('watch')"><span class="ic">👀</span>Watch</button>
+  <button data-page="trades" onclick="show('trades')"><span class="ic">🧾</span>Trades</button>
+  <button data-page="controls" onclick="show('controls')"><span class="ic">🎛️</span>Controls</button>
 </nav>
 
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
-function act(cmd){ if (tg && tg.sendData){ tg.sendData(JSON.stringify({cmd})); tg.close(); }
-  else alert("Open inside Telegram: " + cmd); }
+if (tg){ tg.ready(); tg.expand(); }
+function act(cmd){
+  if (tg && tg.sendData){ tg.sendData(JSON.stringify({cmd})); tg.close(); }
+  else alert("Open inside Telegram and send: " + cmd);
+}
 function show(page){
-  ["home","trades","calc","deposit","controls"].forEach(p =>
+  ["home","watch","trades","controls"].forEach(p =>
     document.getElementById("page-"+p).classList.toggle("hidden", p !== page));
-  document.querySelectorAll(".nav button").forEach(b =>
+  document.querySelectorAll("nav button").forEach(b =>
     b.classList.toggle("active", b.dataset.page === page));
   window.scrollTo(0,0);
 }
-let wallet = "";
-function copyAddr(){ navigator.clipboard && navigator.clipboard.writeText(wallet);
-  if (tg && tg.showAlert) tg.showAlert("Bot wallet address copied"); else alert("Copied: " + wallet); }
+const $ = id => document.getElementById(id);
+const money = n => "$" + Number(n).toLocaleString(undefined,{maximumFractionDigits:0});
 const fmt = n => (n >= 0 ? "+$" : "-$") + Math.abs(n).toFixed(2);
-let solUsd = 0, walletSol = 0;
-function renderBalance(){
-  if (solUsd && walletSol)
-    document.getElementById("balance").textContent = "$" + (solUsd * walletSol).toFixed(2);
+const cls = n => n >= 0 ? "pos" : "neg";
+let solUsd = 0, walletSol = 0, btcNow = 0, bankEntry = 0, bankTrigger = 0;
+
+function renderWallet(){
+  if (solUsd && walletSol) $("walletUsd").textContent = "$" + (solUsd*walletSol).toFixed(2);
 }
+function renderBankProgress(){
+  if (!btcNow || !bankEntry || !bankTrigger) return;
+  const pct = Math.max(0, Math.min(100,
+    (btcNow - bankEntry) / (bankTrigger - bankEntry) * 100));
+  $("bankBarWrap").style.display = ""; $("bankLabel").style.display = "";
+  $("bankBar").style.width = pct + "%";
+  $("bankFrom").textContent = money(bankEntry);
+  $("bankTo").textContent = money(bankTrigger);
+}
+
 fetch("data.json").then(r => r.json()).then(d => {
-  wallet = d.wallet; walletSol = d.wallet_sol || 0;
-  document.getElementById("walletAddr").textContent = wallet;
-  document.getElementById("solBal").textContent = walletSol.toFixed(4) + " SOL";
-  document.getElementById("todayPnl").textContent = fmt(d.today_pnl);
-  document.getElementById("banked").textContent = "$" + d.banked_pnl.toFixed(2);
-  const tp = document.getElementById("totalPnl");
-  tp.textContent = fmt(d.banked_pnl); tp.className = "v " + (d.banked_pnl >= 0 ? "pos" : "neg");
-  document.getElementById("winRate").textContent =
-    (d.wins + d.losses) ? d.win_rate.toFixed(0) + "%" : "—";
-  document.getElementById("wl").textContent = d.wins + "W / " + d.losses + "L";
-  document.getElementById("trades").textContent = d.wins + d.losses;
-  document.getElementById("lastScan").textContent = d.last_scan || "";
-  document.getElementById("bannerSub").textContent = d.enabled
-    ? "Your bot is working automatically 24/7" : "Bot paused — tap MENU to resume";
-  if (d.positions && d.positions.length)
-    document.getElementById("positions").innerHTML = d.positions.map(p =>
-      `<div class="row"><span>$${p.symbol} · $${p.cost.toFixed(2)}</span>
-       <span class="${p.change_pct>=0?'pos':'neg'}">${p.change_pct>=0?'+':''}${p.change_pct.toFixed(1)}%</span></div>`).join("");
+  walletSol = d.wallet_sol || 0;
+  $("walletSol").textContent = walletSol.toFixed(4) + " SOL";
+  $("walletAddr").textContent = d.wallet || "—";
+  $("updated").textContent = "Snapshot updated " + (d.updated || "—");
+  $("liveDot").className = "dot" + (d.enabled ? "" : " off");
+  $("liveText").textContent = d.enabled ? "bot running" : "bot paused";
+
+  // BTC live engine
+  const bl = d.btc_live || {}, pos = bl.position, sig = bl.last_signal || {};
+  $("btcBadge").textContent = bl.armed ? "LIVE · armed" : "not armed";
+  $("btcBadge").className = "badge" + (bl.armed ? "" : " grey");
+  if (pos){
+    bankEntry = pos.entry_btc; bankTrigger = pos.bank_trigger;
+    $("btcLiveBody").innerHTML =
+      `<div class="row"><span class="k">Position</span><span class="v">$${pos.cost_usd.toFixed(2)} cbBTC</span></div>
+       <div class="row"><span class="k">Entry</span><span class="v">${money(pos.entry_btc)}</span></div>
+       <div class="row"><span class="k">Bank half at</span><span class="v">${pos.banked_half ? "✅ banked $" + (pos.banked_usd||0).toFixed(2) : money(pos.bank_trigger) + " (+5% net)"}</span></div>
+       <div class="row"><span class="k">Signal</span><span class="v">${sig.trend_up ? "trend up" : "trend down"} · RSI ${sig.rsi ? sig.rsi.toFixed(0) : "—"}</span></div>
+       <div class="row"><span class="k">Closed / P&amp;L</span><span class="v">${bl.closed_count} · <span class="${cls(bl.closed_pnl)}">${fmt(bl.closed_pnl)}</span></span></div>`;
+  } else {
+    $("btcLiveBody").innerHTML =
+      `<div class="row"><span class="k">Position</span><span class="v">none — waiting for up-signal</span></div>
+       <div class="row"><span class="k">Closed / P&amp;L</span><span class="v">${bl.closed_count||0} · ${fmt(bl.closed_pnl||0)}</span></div>`;
+  }
+  const bp = d.btc || {};
+  $("btcPaper").innerHTML =
+    `$${(bp.equity||0).toFixed(2)} · trend ${bp.trend||"—"}${bp.holding ? " · holding" : ""}`;
+
+  // Stats
+  const mp = $("memePnl");
+  mp.textContent = fmt(d.banked_pnl||0); mp.className = "v " + cls(d.banked_pnl||0);
+  $("memeWl").textContent = `${d.wins||0}W / ${d.losses||0}L · real, banked`;
+  const dr = d.drift || {};
+  $("drift").textContent = dr.fills ? dr.avg_adverse_pct.toFixed(2) + "%" : "—";
+  $("scalpEq").textContent = "$" + ((d.scalp||{}).equity||0).toFixed(2);
+
+  // Meme experiment
+  const positions = (d.positions && d.positions.length)
+    ? d.positions.map(p =>
+        `<div class="row"><span>$${p.symbol} · $${p.cost.toFixed(2)}</span>
+         <span class="v ${cls(p.change_pct)}">${p.change_pct>=0?"+":""}${p.change_pct.toFixed(1)}%</span></div>`).join("")
+    : `<div class="row"><span class="k">Open positions</span><span class="v">none — scanning</span></div>`;
+  $("memeBody").innerHTML = positions +
+    `<div class="row"><span class="k">Last scan</span><span class="v">${d.last_scan||"—"}</span></div>
+     <div class="row"><span class="k">Win rate</span><span class="v">${(d.wins+d.losses) ? d.win_rate.toFixed(0)+"%" : "—"} (${d.wins}W/${d.losses}L)</span></div>`;
+
+  // Early watchlist
+  if (d.early && d.early.length)
+    $("earlyBody").innerHTML = d.early.map(t =>
+      `<div class="row"><span><b>$${t.symbol}</b> <span class="score">${Math.round(t.proj_score)}</span>
+       ${t.dangers && t.dangers.length ? `<br><span class="danger">⚠️ ${t.dangers[0]}</span>` : ""}</span>
+       <span class="v ${cls(t.change_pct)}">${t.change_pct>=0?"+":""}${t.change_pct.toFixed(1)}%<br>
+       <small style="color:var(--muted)">liq $${Number(t.liq).toLocaleString()}</small></span></div>`).join("");
+
+  // History
   if (d.closed && d.closed.length)
-    document.getElementById("history").innerHTML = d.closed.map(t =>
-      `<div class="row"><span>$${t.symbol}<br><small style="color:#a7c4ae">${t.reason}</small></span>
-       <span class="${t.pnl>=0?'pos':'neg'}">${fmt(t.pnl)}</span></div>`).join("");
-  document.getElementById("btcPaper").textContent =
-    "$" + d.btc.equity.toFixed(2) + " · trend " + d.btc.trend;
-  document.getElementById("scalpPaper").textContent =
-    "$" + d.scalp.equity.toFixed(2) + (d.scalp.position ? " · $" + d.scalp.position : "");
-  document.getElementById("updated").textContent =
-    "Updated " + d.updated + " · real trades only, no guaranteed daily %";
-  renderBalance();
-}).catch(()=>{});
-fetch("https://api.exchange.coinbase.com/products/SOL-USD/ticker").then(r=>r.json())
-  .then(t => { solUsd = Number(t.price); renderBalance(); }).catch(()=>{});
+    $("history").innerHTML = d.closed.map(t =>
+      `<div class="row"><span>$${t.symbol}<br><small style="color:var(--muted)">${t.reason||""}</small></span>
+       <span class="v ${cls(t.pnl)}">${fmt(t.pnl)}</span></div>`).join("");
+
+  renderWallet(); renderBankProgress();
+}).catch(() => { $("updated").textContent = "Snapshot unavailable — open via Telegram /app"; });
+
+// Live prices (graceful fallback: snapshot values stay)
 fetch("https://api.exchange.coinbase.com/products/BTC-USD/ticker").then(r=>r.json())
-  .then(t => document.getElementById("btcPrice").textContent =
-    "$" + Number(t.price).toLocaleString(undefined,{maximumFractionDigits:0})).catch(()=>{});
+  .then(t => { btcNow = Number(t.price);
+    $("btcPrice").innerHTML = money(btcNow) + " <small>BTC/USD live</small>";
+    renderBankProgress(); }).catch(()=>{});
+fetch("https://api.exchange.coinbase.com/products/SOL-USD/ticker").then(r=>r.json())
+  .then(t => { solUsd = Number(t.price); renderWallet(); }).catch(()=>{});
 fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900")
   .then(r=>r.json()).then(rows => {
     const closes = rows.slice(0,48).reverse().map(c=>c[4]);
-    const cv = document.getElementById("chart"), ctx = cv.getContext("2d");
-    const min = Math.min(...closes), max = Math.max(...closes), pad = (max-min)*.1 || 1;
-    ctx.strokeStyle = "rgba(163,230,53,.15)";
+    if (closes.length < 2) return;
+    const cv = $("chart"), ctx = cv.getContext("2d");
+    const min = Math.min(...closes), max = Math.max(...closes), pad = (max-min)*.12 || 1;
+    ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;
     for (let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(0,cv.height*i/4);
       ctx.lineTo(cv.width,cv.height*i/4); ctx.stroke(); }
-    ctx.beginPath(); ctx.lineWidth = 3; ctx.strokeStyle = "#a3e635";
-    ctx.shadowColor = "#a3e635"; ctx.shadowBlur = 12;
+    const up = closes[closes.length-1] >= closes[0];
+    ctx.beginPath(); ctx.lineWidth = 3;
+    ctx.strokeStyle = up ? "#34d399" : "#f87171";
     closes.forEach((v,i)=>{
       const x = i/(closes.length-1)*cv.width;
       const y = cv.height - (v-min+pad)/(max-min+2*pad)*cv.height;
       i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
     }); ctx.stroke();
   }).catch(()=>{});
-function calc(){
-  const bank = +document.getElementById("bankRange").value;
-  const trades = +document.getElementById("tradeRange").value;
-  document.getElementById("calcBank").textContent = "$" + bank;
-  document.getElementById("calcTrades").textContent = trades;
-  // Interpolated from Monte Carlo: 20 trades median x0.94, 60 trades x0.90 (base, no edge)
-  const mult = Math.pow(0.94, trades/20);
-  document.getElementById("calcMedian").textContent = "$" + (bank*mult).toFixed(2);
-  document.getElementById("calcProb").textContent = trades <= 20 ? "~42%" : "~39%";
-}
-document.getElementById("bankRange").oninput = calc;
-document.getElementById("tradeRange").oninput = calc;
-calc();
 </script>
 </body>
 </html>

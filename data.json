@@ -1,36 +1,49 @@
 {
   "enabled": true,
   "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
-  "wallet_sol": 0.1416,
-  "banked_pnl": 0,
-  "today_pnl": 0,
-  "positions": [
+  "wallet_sol": 0.0396,
+  "banked_pnl": -2.0,
+  "today_pnl": -2.0,
+  "positions": [],
+  "closed": [
+    {
+      "symbol": "OLANO",
+      "closed_at": "2026-12-28T10:21:31+00:00",
+      "reason": "liquidity collapse ($0 left)",
+      "fraction": 1.0,
+      "proceeds": 0.0,
+      "pnl": -1.0,
+      "signature": null,
+      "score": 72.1,
+      "mfe_pct": 7876.29,
+      "mae_pct": 5.23
+    },
     {
       "symbol": "US.CUBA",
-      "change_pct": 14.1,
-      "cost": 1.0
+      "closed_at": "2026-12-28T07:47:16.489648+00:00",
+      "reason": "liquidity pulled (rug) \u2014 Jupiter no quote, written off",
+      "fraction": 1.0,
+      "proceeds": 0.0,
+      "pnl": -1.0,
+      "signature": null
     }
   ],
-  "closed": [],
-  "live_pnl": 0,
+  "live_pnl": -2.0,
   "wins": 0,
-  "losses": 0,
-  "win_rate": 0,
-  "open_position": {
-    "symbol": "US.CUBA",
-    "change_pct": 14.0925637025481
-  },
-  "last_scan": "252 candidates, 0 passing",
+  "losses": 2,
+  "win_rate": 0.0,
+  "open_position": null,
+  "last_scan": "238 candidates, 1 passing",
   "btc": {
-    "equity": 99.7448,
+    "equity": 100.3059,
     "trend": "up",
     "holding": true
   },
   "scalp": {
-    "equity": 9.0,
-    "position": "US.CUBA",
-    "closed": 0,
+    "equity": 7.48,
+    "position": null,
+    "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 02:20 AM ET"
+  "updated": "Dec 28 12:53 PM ET"
 }
