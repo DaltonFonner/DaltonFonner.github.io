@@ -37,11 +37,11 @@
   "open_position": null,
   "last_scan": "238 candidates, 1 passing",
   "btc": {
-    "equity": 100.3077,
+    "equity": 100.2098,
     "trend": "up",
     "holding": true,
     "entry": 48359.92,
-    "equity_9": 9.0277,
+    "equity_9": 9.0189,
     "banked_half": false,
     "closed": 0
   },
@@ -121,7 +121,8 @@
       "proj_score": 89.2,
       "change_pct": -22.3,
       "liq": 5280,
-      "dangers": []
+      "dangers": [],
+      "velocity": null
     },
     {
       "symbol": "FCR",
@@ -130,7 +131,8 @@
       "liq": 94430,
       "dangers": [
         "Large Amount of LP Unlocked"
-      ]
+      ],
+      "velocity": null
     },
     {
       "symbol": "GPRO",
@@ -139,7 +141,8 @@
       "liq": 27262,
       "dangers": [
         "Large Amount of LP Unlocked"
-      ]
+      ],
+      "velocity": null
     },
     {
       "symbol": "CAP",
@@ -148,7 +151,8 @@
       "liq": 25152,
       "dangers": [
         "Large Amount of LP Unlocked"
-      ]
+      ],
+      "velocity": null
     },
     {
       "symbol": "CAP",
@@ -157,7 +161,8 @@
       "liq": 15671,
       "dangers": [
         "Large Amount of LP Unlocked"
-      ]
+      ],
+      "velocity": null
     }
   ],
   "drift": {
@@ -165,11 +170,11 @@
     "avg_adverse_pct": 0.116
   },
   "scalp": {
-    "equity": 7.48,
-    "position": null,
-    "closed": 1,
+    "equity": 5.96,
+    "position": "MEOWZILLA",
+    "closed": 2,
     "wins": 0
   },
-  "updated": "Dec 28 01:47 PM ET",
-  "updated_ts": 1798483667
+  "updated": "Dec 28 04:30 PM ET",
+  "updated_ts": 1798493426
 }
