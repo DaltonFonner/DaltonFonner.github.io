@@ -3,7 +3,7 @@
   "paused": false,
   "stopped": false,
   "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
-  "wallet_sol": 0.0396,
+  "wallet_sol": 0.0411,
   "banked_pnl": -2.0,
   "today_pnl": -2.0,
   "positions": [],
@@ -37,11 +37,11 @@
   "open_position": null,
   "last_scan": "238 candidates, 1 passing",
   "btc": {
-    "equity": 100.2892,
+    "equity": 100.3077,
     "trend": "up",
     "holding": true,
     "entry": 48359.92,
-    "equity_9": 9.026,
+    "equity_9": 9.0277,
     "banked_half": false,
     "closed": 0
   },
@@ -64,10 +64,10 @@
     "closed_count": 0,
     "closed_pnl": 0,
     "last_signal": {
-      "price": 48528.89,
-      "ema75": 48906.77,
-      "ema300": 47851.44,
-      "rsi": 44.55,
+      "price": 48537.87,
+      "ema75": 48907.01,
+      "ema300": 47851.5,
+      "rsi": 44.77,
       "trend_up": true
     }
   },
@@ -112,21 +112,21 @@
       ]
     },
     {
-      "symbol": "TRAPCITY",
-      "proj_score": 83.2,
+      "symbol": "CAP",
+      "proj_score": 84.3,
       "change_pct": 0.0,
-      "liq": 15445,
+      "liq": 25152,
       "dangers": [
         "Large Amount of LP Unlocked"
       ]
     },
     {
-      "symbol": "TRUMPVZLA",
-      "proj_score": 82.1,
+      "symbol": "CAP",
+      "proj_score": 84.2,
       "change_pct": 0.0,
-      "liq": 10504,
+      "liq": 15671,
       "dangers": [
-        "Top 10 holders high ownership"
+        "Large Amount of LP Unlocked"
       ]
     }
   ],
@@ -140,6 +140,6 @@
     "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 01:32 PM ET",
-  "updated_ts": 1798482760
+  "updated": "Dec 28 01:34 PM ET",
+  "updated_ts": 1798482846
 }
