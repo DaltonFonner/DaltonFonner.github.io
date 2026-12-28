@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "live_pnl": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate": 0,
+  "open_position": {
+    "symbol": "US.CUBA",
+    "change_pct": 12.012480499219969
+  },
+  "last_scan": "248 candidates, 1 passing",
+  "btc": {
+    "equity": 99.7448,
+    "trend": "up",
+    "holding": true
+  },
+  "scalp": {
+    "equity": 9.0,
+    "position": "US.CUBA",
+    "closed": 0,
+    "wins": 0
+  },
+  "updated": "Dec 28 02:11 AM ET"
+}

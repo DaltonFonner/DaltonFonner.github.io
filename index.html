@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Personal Trading Bot</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, #0a0c20 0%, #1c0f3d 60%, #2a1060 100%);
+    color: #fff; min-height: 100vh; padding: 18px 16px 96px;
+  }
+  .glow { position: fixed; border-radius: 50%; filter: blur(60px); opacity: .45; pointer-events: none; }
+  .g1 { width: 260px; height: 260px; background: #7c3aed; top: -90px; right: -70px; }
+  .g2 { width: 200px; height: 200px; background: #0891b2; bottom: 40px; left: -80px; }
+  header { position: relative; margin-bottom: 16px; }
+  h1 { font-size: 24px; letter-spacing: .5px; }
+  .sub { color: #a5b0dc; font-size: 13px; margin-top: 3px; }
+  .badge { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px;
+           font-size: 12px; font-weight: 700; background: rgba(52,255,160,.15); color: #34ffa0;
+           border: 1px solid rgba(52,255,160,.4); }
+  .badge.paused { background: rgba(255,200,60,.12); color: #ffc83c; border-color: rgba(255,200,60,.4); }
+  .card { position: relative; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+          border-radius: 18px; padding: 16px; margin-bottom: 12px; backdrop-filter: blur(6px); }
+  .label { color: #96a0c8; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; }
+  .big { font-size: 34px; font-weight: 800; margin-top: 4px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0;
+         border-bottom: 1px solid rgba(255,255,255,.07); font-size: 15px; }
+  .row:last-child { border-bottom: none; }
+  .row .k { color: #a5b0dc; }
+  .pos { color: #34ffa0; font-weight: 700; } .neg { color: #ff5c5c; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 14px 0; position: relative; }
+  .tab { flex: 1; text-align: center; padding: 10px 0; border-radius: 12px; font-weight: 700;
+         font-size: 14px; background: rgba(255,255,255,.06); color: #a5b0dc; cursor: pointer;
+         border: 1px solid rgba(255,255,255,.08); }
+  .tab.active { background: linear-gradient(90deg, #0891b2, #7c3aed); color: #fff; border: none; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; }
+  button.act { padding: 15px 0; border: none; border-radius: 14px; font-size: 15px; font-weight: 800;
+               color: #fff; cursor: pointer; background: rgba(255,255,255,.09);
+               border: 1px solid rgba(255,255,255,.14); }
+  button.act.primary { background: linear-gradient(90deg, #059669, #34d399); border: none; }
+  button.act.danger { background: linear-gradient(90deg, #b91c1c, #ef4444); border: none; }
+  button.act:active { transform: scale(.97); }
+  .foot { color: #7d87b3; font-size: 11px; text-align: center; margin-top: 16px; position: relative; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header>
+  <h1>🛸 Personal Trading Bot</h1>
+  <div class="sub">Solana meme coins · BTC swing · scalp test</div>
+  <span class="badge" id="statusBadge">● RUNNING</span>
+</header>
+
+<div class="card">
+  <div class="label">LIVE P&amp;L (REAL)</div>
+  <div class="big" id="livePnl">$+0.00</div>
+  <div class="row"><span class="k">Open position</span><span id="openPos">—</span></div>
+  <div class="row"><span class="k">Win rate</span><span id="winRate">—</span></div>
+  <div class="row"><span class="k">Last scan</span><span id="lastScan">—</span></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="live">🚀 Live</div>
+  <div class="tab" data-tab="btc">₿ BTC</div>
+  <div class="tab" data-tab="scalp">⚡ Scalp</div>
+</div>
+
+<div class="card" id="tab-live">
+  <div class="row"><span class="k">Strategy</span><span>Scanner · score 65+</span></div>
+  <div class="row"><span class="k">Caps</span><span>$2/trade · $2/day stop</span></div>
+  <div class="row"><span class="k">Exits</span><span>-15% · 50% @ +200%</span></div>
+  <div class="row"><span class="k">Trailing</span><span>25% + profit floor</span></div>
+</div>
+<div class="card hidden" id="tab-btc">
+  <div class="row"><span class="k">BTC price</span><span id="btcPrice">loading…</span></div>
+  <div class="row"><span class="k">Paper equity</span><span id="btcEquity">—</span></div>
+  <div class="row"><span class="k">Trend (EMA50/200)</span><span id="btcTrend">—</span></div>
+  <div class="row"><span class="k">Holding</span><span id="btcHold">—</span></div>
+</div>
+<div class="card hidden" id="tab-scalp">
+  <div class="row"><span class="k">Paper equity</span><span id="scalpEquity">—</span></div>
+  <div class="row"><span class="k">Position</span><span id="scalpPos">—</span></div>
+  <div class="row"><span class="k">Closed / wins</span><span id="scalpTrades">—</span></div>
+  <div class="row"><span class="k">Exits</span><span>+15% / -7%</span></div>
+</div>
+
+<div class="actions">
+  <button class="act primary" onclick="act('/scan')">🔍 Scan Now</button>
+  <button class="act" onclick="act('/status')">📊 Status</button>
+  <button class="act" onclick="act('/enable')">▶️ Enable</button>
+  <button class="act" onclick="act('/disable')">⏸ Disable</button>
+  <button class="act danger" onclick="act('/stop')">🛑 Kill Switch</button>
+  <button class="act" onclick="act('/resume')">▶️ Resume</button>
+</div>
+<div class="foot" id="updated">Real trades only · no guaranteed profit</div>
+
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+function act(cmd) {
+  if (tg && tg.sendData) { tg.sendData(JSON.stringify({cmd})); tg.close(); }
+  else alert("Open this inside Telegram to control the bot: " + cmd);
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  ["live","btc","scalp"].forEach(k =>
+    document.getElementById("tab-" + k).classList.toggle("hidden", k !== t.dataset.tab));
+});
+const fmt = (n, d=2) => (n >= 0 ? "+$" : "-$") + Math.abs(n).toFixed(d);
+fetch("data.json").then(r => r.json()).then(d => {
+  const pnl = document.getElementById("livePnl");
+  pnl.textContent = fmt(d.live_pnl);
+  pnl.className = "big " + (d.live_pnl >= 0 ? "pos" : "neg");
+  document.getElementById("openPos").innerHTML = d.open_position
+    ? `$${d.open_position.symbol} <span class="${d.open_position.change_pct>=0?'pos':'neg'}">${d.open_position.change_pct>=0?'+':''}${d.open_position.change_pct.toFixed(1)}%</span>`
+    : "none";
+  document.getElementById("winRate").textContent =
+    `${d.win_rate.toFixed(0)}% (${d.wins}W/${d.losses}L)`;
+  document.getElementById("lastScan").textContent = d.last_scan || "—";
+  const badge = document.getElementById("statusBadge");
+  badge.textContent = d.enabled ? "● RUNNING" : "● PAUSED";
+  badge.classList.toggle("paused", !d.enabled);
+  document.getElementById("btcEquity").textContent = "$" + d.btc.equity.toFixed(2);
+  document.getElementById("btcTrend").textContent = d.btc.trend;
+  document.getElementById("btcHold").textContent = d.btc.holding ? "yes" : "cash";
+  document.getElementById("scalpEquity").textContent = "$" + d.scalp.equity.toFixed(2);
+  document.getElementById("scalpPos").textContent = d.scalp.position ? "$" + d.scalp.position : "none";
+  document.getElementById("scalpTrades").textContent = `${d.scalp.closed} / ${d.scalp.wins}`;
+  document.getElementById("updated").textContent =
+    "Updated " + d.updated + " · real trades only, no guaranteed profit";
+}).catch(() => {});
+fetch("https://api.exchange.coinbase.com/products/BTC-USD/ticker")
+  .then(r => r.json())
+  .then(t => document.getElementById("btcPrice").textContent =
+    "$" + Number(t.price).toLocaleString(undefined, {maximumFractionDigits: 0}))
+  .catch(() => document.getElementById("btcPrice").textContent = "—");
+</script>
+</body>
+</html>
