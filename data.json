@@ -56,7 +56,7 @@
       "opened_at": "2026-12-28T17:37:51.341540+00:00",
       "signature": "2y4PtvaWpXb13176DbMRxpRyC2LsjXb4p9tzL6BfeYDWTHYJjpMoemS5rN56uLVBcnvq2s4BfrRCCNaLN14YTr8o",
       "bank_trigger": 51064,
-      "stop_approx": 47063,
+      "stop_approx": 46093,
       "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
       "token_qty_approx": 0.0001002,
       "cost_basis_usd": 4.86,
@@ -170,11 +170,11 @@
     "avg_adverse_pct": 0.116
   },
   "scalp": {
-    "equity": 5.96,
-    "position": "MEOWZILLA",
-    "closed": 2,
+    "equity": 4.44,
+    "position": null,
+    "closed": 3,
     "wins": 0
   },
-  "updated": "Dec 28 04:30 PM ET",
-  "updated_ts": 1798493426
+  "updated": "Dec 28 04:34 PM ET",
+  "updated_ts": 1798493682
 }

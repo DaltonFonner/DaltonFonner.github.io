@@ -561,7 +561,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   // Status ticker
   const tick = ["V1.0 ENGINE LOCKED"];
   if (pos && pos.bank_trigger) tick.push("BANK HALF @ " + money(pos.bank_trigger));
-  if (pos && pos.stop_approx) tick.push("ATR STOP ~" + money(pos.stop_approx));
+  if (pos && pos.stop_approx) tick.push("STOP -5% ~" + money(pos.stop_approx));
   if (d.paused) tick.push("⏸ ENTRIES PAUSED");
   if (d.stopped) tick.push("🛑 KILL SWITCH ON");
   $("tickerText").textContent = tick.join(" · ");
@@ -631,7 +631,7 @@ fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=" 
       const lines = [
         [btcPos.bank_trigger, "#34d399", [8,6], "BANK +5%"],
         [btcPos.entry_btc, "#eef2f6", [], "ENTRY"],
-        [btcPos.stop_approx, "#f87171", [8,6], "STOP ~-3%"]];
+        [btcPos.stop_approx, "#f87171", [8,6], "STOP -5%"]];
       ctx.font = "bold 19px -apple-system,sans-serif";
       lines.forEach(([v,color,dash,label])=>{
         if (!v) return;
