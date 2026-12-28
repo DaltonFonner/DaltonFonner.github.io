@@ -67,6 +67,19 @@
        color:var(--text);font-weight:800;font-size:14px;cursor:pointer}
   .ctl:active{transform:scale(.97)}
   .ctl.danger{border-color:rgba(248,113,113,.5);color:#fca5a5}
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+       padding:11px 0;border-bottom:1px solid var(--line)}
+  .toggle-row:last-child{border-bottom:none;padding-bottom:0}
+  .toggle-row strong{font-size:15px}
+  .pill-toggle{border:1px solid var(--line);background:var(--card2);color:var(--muted);
+       border-radius:999px;padding:7px 16px;font-weight:850;font-size:12px;cursor:pointer;flex-shrink:0}
+  .pill-toggle.active{background:rgba(52,211,153,.14);color:var(--green);
+       border-color:rgba(52,211,153,.5)}
+  .danger-card{border-color:rgba(248,113,113,.45)}
+  .kill-btn{width:100%;padding:15px 0;border-radius:14px;cursor:pointer;font-weight:900;
+       font-size:15px;background:rgba(248,113,113,.12);color:#fca5a5;
+       border:1px solid rgba(248,113,113,.55)}
+  .kill-btn:active{transform:scale(.98)}
   .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px}
   .foot{text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6;margin-top:4px}
   nav{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:6px;
@@ -229,21 +242,47 @@
 <!-- CONTROLS -->
 <section id="page-controls" class="hidden">
   <div class="card">
-    <h2>Controls</h2>
+    <h2>Engine Switches</h2>
+    <div class="toggle-row">
+      <div><strong>₿ BTC Swing Engine</strong>
+        <div class="note" style="margin-top:2px">v1.0 locked · 1h EMA75/300 · $5 cap</div></div>
+      <button class="pill-toggle" id="toggleBtc" onclick="toggleBtc()">—</button>
+    </div>
+    <div class="toggle-row">
+      <div><strong>🪙 Meme Engine</strong>
+        <div class="note" style="margin-top:2px">150 bps · 92% quote gate · anti-rug</div></div>
+      <button class="pill-toggle" id="toggleMeme" onclick="toggleMeme()">—</button>
+    </div>
+    <div class="note">⚠️ Disarming BTC with a position open stops ALL exit management (no bank-half, trend exit, or stop) — use 🟡 Pause to block new entries while exits keep running.</div>
+  </div>
+  <div class="card">
+    <h2>Utilities &amp; Maintenance</h2>
     <div class="controls">
-      <button class="ctl" onclick="act('/status')">📊 Status</button>
-      <button class="ctl" onclick="act('/btc')">₿ BTC</button>
-      <button class="ctl" onclick="act('/btclive')">🎯 BTC Live</button>
+      <button class="ctl" onclick="act('/status')">↻ Sync / Status</button>
+      <button class="ctl" onclick="act('/sweep')">🧹 Sweep ATA Rent</button>
+      <button class="ctl" onclick="act('/ping')">🔔 Test Ping</button>
+      <button class="ctl" onclick="act('/btc')">₿ BTC Paper</button>
       <button class="ctl" onclick="act('/scan')">🔍 Scan</button>
       <button class="ctl" onclick="act('/early')">👀 Early</button>
       <button class="ctl" onclick="act('/edge')">📐 Edge</button>
       <button class="ctl" onclick="act('/drift')">📏 Drift</button>
+      <button class="ctl" onclick="act('/shadow')">👥 Shadow A/B</button>
+    </div>
+    <div class="note">Sync asks the bot for fresh status in Telegram; this app's snapshot refreshes on the bot's cycle. Daily loss cap is a hard guardrail — no remote reset, by design.</div>
+  </div>
+  <div class="card">
+    <h2>Entries</h2>
+    <div class="controls">
       <button class="ctl" onclick="act('/pause')">🟡 Pause entries</button>
       <button class="ctl" onclick="act('/unpause')">🟢 Resume entries</button>
       <button class="ctl" onclick="act('/stop')">🛑 Kill switch</button>
-      <button class="ctl danger" onclick="killAll()">🔴 KILL ALL + sell</button>
     </div>
-    <div class="note">🟡 Pause stops NEW entries only — open positions keep bank-half, trend exit and stops. 🔴 Kill-all liquidates everything to SOL and halts (two-step confirm). Commands run in Telegram, Dalton's account only. BTC arm/disarm: <b>/btclive on 5</b> · <b>/btclive off</b>.</div>
+    <div class="note">🟡 Pause stops NEW entries only — open positions keep bank-half, trend exit and stops.</div>
+  </div>
+  <div class="card danger-card">
+    <h2 style="color:#fca5a5">Emergency Overrides</h2>
+    <button class="kill-btn" onclick="killAll()">🔴 EMERGENCY KILL-SWITCH (LIQUIDATE ALL)</button>
+    <div class="note">Sells cbBTC + memes to SOL, halts bot, disarms BTC. Two-step confirm. Recover: /resume + /btclive on 5.</div>
   </div>
   <div class="card">
     <h2>Bot Wallet</h2>
@@ -265,10 +304,22 @@ Trading can lose money. Past/simulated results don't promise future returns.</di
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg){ tg.ready(); tg.expand(); }
+let btcArmed = null, memeEnabled = null, btcPosOpen = false;
 function act(cmd){
+  try{ if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium"); }catch(e){}
   if (tg && tg.sendData){ tg.sendData(JSON.stringify({cmd})); tg.close(); }
   else alert("Open inside Telegram and send: " + cmd);
 }
+function toggleBtc(){
+  if (btcArmed){
+    if (btcPosOpen){
+      const warn = "⚠️ BTC position is OPEN. Disarming stops ALL exit management — no bank-half, no trend exit, no stop-loss. The position would sit unmanaged. Disarm anyway?";
+      if (tg && tg.showConfirm) tg.showConfirm(warn, ok => { if (ok) act("/btclive off"); });
+      else if (confirm(warn)) act("/btclive off");
+    } else act("/btclive off");
+  } else act("/btclive on 5");
+}
+function toggleMeme(){ act(memeEnabled ? "/disable" : "/enable"); }
 function killAll(){
   const warn = "EMERGENCY KILL: sell ALL open positions (cbBTC + memes) to SOL now and halt the bot?";
   if (tg && tg.showConfirm) tg.showConfirm(warn, ok => { if (ok) act("/killall"); });
@@ -421,6 +472,14 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   $("updated").textContent = "Snapshot updated " + (d.updated || "—");
   $("liveDot").className = "dot" + (d.enabled ? "" : " off");
   $("liveText").textContent = d.enabled ? "bot running" : "bot paused";
+  try{
+    memeEnabled = !!d.enabled;
+    btcArmed = !!(d.btc_live && d.btc_live.armed);
+    btcPosOpen = !!(d.btc_live && d.btc_live.position);
+    const tb = $("toggleBtc"), tm = $("toggleMeme");
+    if (tb){ tb.textContent = btcArmed ? "ACTIVE" : "OFF"; tb.classList.toggle("active", btcArmed); }
+    if (tm){ tm.textContent = memeEnabled ? "ACTIVE" : "OFF"; tm.classList.toggle("active", memeEnabled); }
+  }catch(e){}
 
   // BTC live engine
   const bl = d.btc_live || {}, pos = bl.position, sig = bl.last_signal || {};
