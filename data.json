@@ -37,11 +37,11 @@
   "open_position": null,
   "last_scan": "238 candidates, 1 passing",
   "btc": {
-    "equity": 100.3059,
+    "equity": 100.2372,
     "trend": "up",
     "holding": true,
     "entry": 48359.92,
-    "equity_9": 9.0275,
+    "equity_9": 9.0213,
     "banked_half": false,
     "closed": 0
   },
@@ -55,6 +55,7 @@
       "banked_usd": null,
       "opened_at": "2026-12-28T17:37:51.341540+00:00",
       "bank_trigger": 51064,
+      "stop_approx": 47063,
       "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
       "token_qty_approx": 0.0001002,
       "cost_basis_usd": 4.86,
@@ -63,10 +64,10 @@
     "closed_count": 0,
     "closed_pnl": 0,
     "last_signal": {
-      "price": 48518.95,
-      "ema75": 48916.11,
-      "ema300": 47855.97,
-      "rsi": 44.37,
+      "price": 48505.04,
+      "ema75": 48906.14,
+      "ema300": 47851.28,
+      "rsi": 43.99,
       "trend_up": true
     }
   },
@@ -74,8 +75,8 @@
     {
       "symbol": "WRAW",
       "proj_score": 89.2,
-      "change_pct": -28.6,
-      "liq": 5018,
+      "change_pct": -23.0,
+      "liq": 5256,
       "dangers": []
     },
     {
@@ -125,5 +126,6 @@
     "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 01:02 PM ET"
+  "updated": "Dec 28 01:20 PM ET",
+  "updated_ts": 1798482027
 }

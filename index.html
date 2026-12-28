@@ -69,6 +69,17 @@
   nav button .ic{display:block;font-size:19px;margin-bottom:2px}
   nav button.active{background:var(--card2);color:var(--text)}
   .hidden{display:none}
+  .tf-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+  .tf-label{font-size:11px;font-weight:800;letter-spacing:1.1px;color:var(--muted)}
+  .tf-pills{display:flex;gap:6px}
+  .tf-btn{background:var(--card2);color:var(--muted);border:1px solid var(--line);
+          border-radius:8px;padding:4px 10px;font-size:11px;font-weight:750;cursor:pointer}
+  .tf-btn.active{background:rgba(247,147,26,.16);color:var(--btc);border-color:rgba(247,147,26,.45)}
+  .ticker{display:flex;align-items:center;gap:8px;background:var(--card);
+          border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;
+          font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ticker .dot{width:7px;height:7px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -84,6 +95,14 @@
   <div class="card hero">
     <h2>₿ BTC Swing · Main Engine <span class="badge" id="btcBadge">—</span></h2>
     <div class="price" id="btcPrice">$— <small>BTC/USD live</small></div>
+    <div class="tf-row">
+      <span class="tf-label">CHART VIEW · ENGINE 1H</span>
+      <div class="tf-pills" id="tfPills">
+        <button class="tf-btn" data-tf="900">15m</button>
+        <button class="tf-btn active" data-tf="3600">1h</button>
+        <button class="tf-btn" data-tf="14400">4h</button>
+      </div>
+    </div>
     <canvas id="chart" width="700" height="260"></canvas>
     <div id="btcLiveBody"><div class="empty">Loading position…</div></div>
     <div class="progress" id="bankBarWrap" style="display:none"><i id="bankBar"></i></div>
@@ -93,6 +112,15 @@
     <div class="row"><span class="k">Paper engine</span><span class="v" id="btcPaper">—</span></div>
     <div class="row"><span class="k">Rules v1.0</span><span class="v">bank half +5% net · ATR stop · trend exit</span></div>
   </div>
+
+  <div class="grid">
+    <div class="stat"><div class="k">WIN RATE (LIVE)</div><div class="v" id="statWinrate">—</div><div class="s" id="statWl">—</div></div>
+    <div class="stat"><div class="k">AVG FILL DRIFT</div><div class="v" id="statDrift">—</div><div class="s" id="statDriftSub">adverse slippage / fill</div></div>
+    <div class="stat"><div class="k">EMA TREND</div><div class="v" id="statEma">—</div><div class="s" id="statRsi">—</div></div>
+    <div class="stat"><div class="k">NEXT HOURLY SCAN</div><div class="v" id="statCountdown">--:--</div><div class="s" id="statHeartbeat">heartbeat —</div></div>
+  </div>
+
+  <div class="ticker"><span class="dot" id="tickerDot"></span><span id="tickerText">V1.0 ENGINE LOCKED</span></div>
 
   <div class="grid">
     <div class="stat"><div class="k">WALLET</div><div class="v" id="walletUsd">—</div><div class="s" id="walletSol">— SOL</div></div>
@@ -283,8 +311,44 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
        <span class="v ${cls(t.pnl)}">${fmt(t.pnl)}</span></div>`).join("");
   if (hist) $("history").innerHTML = hist;
 
+  // Telemetry grid (real keys: wins/losses/win_rate, drift, btc_live)
+  const totalWl = (d.wins||0) + (d.losses||0);
+  $("statWinrate").textContent = totalWl ? d.win_rate.toFixed(0) + "%" : "—";
+  $("statWl").textContent = `${d.wins||0}W / ${d.losses||0}L closed (meme live)`;
+  $("statDrift").textContent = dr.fills && dr.avg_adverse_pct != null
+    ? dr.avg_adverse_pct.toFixed(3) + "%" : "—";
+  $("statDriftSub").textContent = dr.fills
+    ? `${dr.fills} fill${dr.fills===1?"":"s"} · ~0.20% round-trip` : "no fills logged yet";
+  $("statEma").innerHTML = sig.trend_up == null ? "—"
+    : sig.trend_up ? '<span class="pos">75 &gt; 300</span>' : '<span class="neg">75 &lt; 300</span>';
+  $("statRsi").textContent = `RSI ${sig.rsi ? sig.rsi.toFixed(0) : "—"} · ${bl.armed ? "armed" : "not armed"}`;
+  if (d.updated_ts){
+    const ageM = Math.max(0, Math.floor((Date.now()/1000 - d.updated_ts) / 60));
+    const hb = $("statHeartbeat");
+    hb.textContent = ageM > 75 ? `⚠️ stale snapshot (${ageM}m ago)` : `synced ${ageM}m ago`;
+    hb.style.color = ageM > 75 ? "var(--red)" : "";
+    if (ageM > 75) $("tickerDot").className = "dot off";
+  }
+  // Status ticker
+  const tick = ["V1.0 ENGINE LOCKED"];
+  if (pos && pos.bank_trigger) tick.push("BANK HALF @ " + money(pos.bank_trigger));
+  if (pos && pos.stop_approx) tick.push("ATR STOP ~" + money(pos.stop_approx));
+  if (d.paused) tick.push("⏸ ENTRIES PAUSED");
+  if (d.stopped) tick.push("🛑 KILL SWITCH ON");
+  $("tickerText").textContent = tick.join(" · ");
+
   renderWallet(); renderBankProgress(); renderPnlBadge();
 }).catch(() => { $("updated").textContent = "Snapshot unavailable — open via Telegram /app"; });
+
+// Countdown to top of next hour (hourly scan), 1s tick
+function tickCountdown(){
+  const now = new Date();
+  const left = 3600 - (now.getMinutes()*60 + now.getSeconds());
+  const el = $("statCountdown"); if (!el) return;
+  el.textContent = String(Math.floor(left/60)).padStart(2,"0") + ":" +
+                   String(left%60).padStart(2,"0");
+}
+tickCountdown(); setInterval(tickCountdown, 1000);
 
 // Live prices (graceful fallback: snapshot values stay)
 function refreshBtc(){
@@ -297,11 +361,14 @@ refreshBtc();
 setInterval(() => { if (document.visibilityState === "visible") refreshBtc(); }, 30000);
 fetch("https://api.exchange.coinbase.com/products/SOL-USD/ticker").then(r=>r.json())
   .then(t => { solUsd = Number(t.price); renderWallet(); }).catch(()=>{});
-fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900")
+// Timeframe switcher — visual only; engine stays locked on 1h v1.0
+function loadChart(granularity){
+fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=" + granularity)
   .then(r=>r.json()).then(rows => {
     const closes = rows.slice(0,48).reverse().map(c=>c[4]);
     if (closes.length < 2) return;
     const cv = $("chart"), ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
     const min = Math.min(...closes), max = Math.max(...closes), pad = (max-min)*.12 || 1;
     ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;
     for (let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(0,cv.height*i/4);
@@ -315,6 +382,14 @@ fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=90
       i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
     }); ctx.stroke();
   }).catch(()=>{});
+}
+document.querySelectorAll(".tf-btn").forEach(btn =>
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    loadChart(btn.dataset.tf);
+  }));
+loadChart(3600);
 </script>
 </body>
 </html>
