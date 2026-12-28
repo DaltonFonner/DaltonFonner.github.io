@@ -1,5 +1,7 @@
 {
   "enabled": true,
+  "paused": false,
+  "stopped": false,
   "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
   "wallet_sol": 0.0396,
   "banked_pnl": -2.0,
@@ -52,7 +54,11 @@
       "banked_half": false,
       "banked_usd": null,
       "opened_at": "2026-12-28T17:37:51.341540+00:00",
-      "bank_trigger": 51064
+      "bank_trigger": 51064,
+      "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "token_qty_approx": 0.0001002,
+      "cost_basis_usd": 4.86,
+      "stage": "STAGE_1_ARMED"
     },
     "closed_count": 0,
     "closed_pnl": 0,
@@ -119,5 +125,5 @@
     "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 12:56 PM ET"
+  "updated": "Dec 28 01:02 PM ET"
 }

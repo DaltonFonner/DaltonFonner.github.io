@@ -144,10 +144,12 @@
       <button class="ctl" onclick="act('/early')">👀 Early</button>
       <button class="ctl" onclick="act('/edge')">📐 Edge</button>
       <button class="ctl" onclick="act('/drift')">📏 Drift</button>
-      <button class="ctl" onclick="act('/disable')">⏸ Pause</button>
-      <button class="ctl danger" onclick="act('/stop')">🛑 Kill</button>
+      <button class="ctl" onclick="act('/pause')">🟡 Pause entries</button>
+      <button class="ctl" onclick="act('/unpause')">🟢 Resume entries</button>
+      <button class="ctl" onclick="act('/stop')">🛑 Kill switch</button>
+      <button class="ctl danger" onclick="killAll()">🔴 KILL ALL + sell</button>
     </div>
-    <div class="note">Commands run in Telegram and only from Dalton's account. Arming/disarming BTC live: <b>/btclive on 5</b> · <b>/btclive off</b>.</div>
+    <div class="note">🟡 Pause stops NEW entries only — open positions keep bank-half, trend exit and stops. 🔴 Kill-all liquidates everything to SOL and halts (two-step confirm). Commands run in Telegram, Dalton's account only. BTC arm/disarm: <b>/btclive on 5</b> · <b>/btclive off</b>.</div>
   </div>
   <div class="card">
     <h2>Bot Wallet</h2>
@@ -173,6 +175,11 @@ function act(cmd){
   if (tg && tg.sendData){ tg.sendData(JSON.stringify({cmd})); tg.close(); }
   else alert("Open inside Telegram and send: " + cmd);
 }
+function killAll(){
+  const warn = "EMERGENCY KILL: sell ALL open positions (cbBTC + memes) to SOL now and halt the bot?";
+  if (tg && tg.showConfirm) tg.showConfirm(warn, ok => { if (ok) act("/killall"); });
+  else if (confirm(warn)) act("/killall");
+}
 function show(page){
   ["home","watch","trades","controls"].forEach(p =>
     document.getElementById("page-"+p).classList.toggle("hidden", p !== page));
@@ -185,6 +192,16 @@ const money = n => "$" + Number(n).toLocaleString(undefined,{maximumFractionDigi
 const fmt = n => (n >= 0 ? "+$" : "-$") + Math.abs(n).toFixed(2);
 const cls = n => n >= 0 ? "pos" : "neg";
 let solUsd = 0, walletSol = 0, btcNow = 0, bankEntry = 0, bankTrigger = 0;
+let btcPos = null;
+function renderPnlBadge(){
+  const el = $("pnlBadge"); if (!el) return;
+  if (!btcPos || !btcNow || !btcPos.entry_btc){ el.textContent = "—"; return; }
+  const basis = btcPos.cost_basis_usd != null ? btcPos.cost_basis_usd
+    : btcPos.cost_usd * (btcPos.banked_half ? 0.5 : 1);
+  const net = basis * (btcNow / btcPos.entry_btc) * (1 - 0.0015); // exit-fee buffer
+  const pnl = net - basis, pct = basis ? pnl / basis * 100 : 0;
+  el.innerHTML = `<span class="${cls(pnl)}">${fmt(pnl)} (${pct>=0?"+":""}${pct.toFixed(2)}%)</span> <small>unrealized, net of est. exit fee${btcPos.stage==="STAGE_2_RUNNER" ? " · runner" : ""}</small>`;
+}
 
 function renderWallet(){
   if (solUsd && walletSol) $("walletUsd").textContent = "$" + (solUsd*walletSol).toFixed(2);
@@ -212,9 +229,10 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   $("btcBadge").textContent = bl.armed ? "LIVE · armed" : "not armed";
   $("btcBadge").className = "badge" + (bl.armed ? "" : " grey");
   if (pos){
-    bankEntry = pos.entry_btc; bankTrigger = pos.bank_trigger;
+    bankEntry = pos.entry_btc; bankTrigger = pos.bank_trigger; btcPos = pos;
     $("btcLiveBody").innerHTML =
       `<div class="row"><span class="k">Position</span><span class="v">$${pos.cost_usd.toFixed(2)} cbBTC</span></div>
+       <div class="row"><span class="k">Live PnL</span><span class="v" id="pnlBadge">—</span></div>
        <div class="row"><span class="k">Entry</span><span class="v">${money(pos.entry_btc)}</span></div>
        <div class="row"><span class="k">Bank half at</span><span class="v">${pos.banked_half ? "✅ banked $" + (pos.banked_usd||0).toFixed(2) : money(pos.bank_trigger) + " (+5% net)"}</span></div>
        <div class="row"><span class="k">Signal</span><span class="v">${sig.trend_up ? "trend up" : "trend down"} · RSI ${sig.rsi ? sig.rsi.toFixed(0) : "—"}</span></div>
@@ -265,14 +283,18 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
        <span class="v ${cls(t.pnl)}">${fmt(t.pnl)}</span></div>`).join("");
   if (hist) $("history").innerHTML = hist;
 
-  renderWallet(); renderBankProgress();
+  renderWallet(); renderBankProgress(); renderPnlBadge();
 }).catch(() => { $("updated").textContent = "Snapshot unavailable — open via Telegram /app"; });
 
 // Live prices (graceful fallback: snapshot values stay)
-fetch("https://api.exchange.coinbase.com/products/BTC-USD/ticker").then(r=>r.json())
-  .then(t => { btcNow = Number(t.price);
-    $("btcPrice").innerHTML = money(btcNow) + " <small>BTC/USD live</small>";
-    renderBankProgress(); }).catch(()=>{});
+function refreshBtc(){
+  fetch("https://api.exchange.coinbase.com/products/BTC-USD/ticker").then(r=>r.json())
+    .then(t => { btcNow = Number(t.price);
+      $("btcPrice").innerHTML = money(btcNow) + " <small>BTC/USD live</small>";
+      renderBankProgress(); renderPnlBadge(); }).catch(()=>{});
+}
+refreshBtc();
+setInterval(() => { if (document.visibilityState === "visible") refreshBtc(); }, 30000);
 fetch("https://api.exchange.coinbase.com/products/SOL-USD/ticker").then(r=>r.json())
   .then(t => { solUsd = Number(t.price); renderWallet(); }).catch(()=>{});
 fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=900")
