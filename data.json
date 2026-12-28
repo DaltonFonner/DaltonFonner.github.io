@@ -6,9 +6,9 @@
   "win_rate": 0,
   "open_position": {
     "symbol": "US.CUBA",
-    "change_pct": 13.364534581383246
+    "change_pct": 14.0925637025481
   },
-  "last_scan": "248 candidates, 1 passing",
+  "last_scan": "252 candidates, 0 passing",
   "btc": {
     "equity": 99.7448,
     "trend": "up",
@@ -20,5 +20,5 @@
     "closed": 0,
     "wins": 0
   },
-  "updated": "Dec 28 02:16 AM ET"
+  "updated": "Dec 28 02:19 AM ET"
 }
