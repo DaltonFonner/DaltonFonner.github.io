@@ -37,11 +37,11 @@
   "open_position": null,
   "last_scan": "238 candidates, 1 passing",
   "btc": {
-    "equity": 100.2372,
+    "equity": 100.2892,
     "trend": "up",
     "holding": true,
     "entry": 48359.92,
-    "equity_9": 9.0213,
+    "equity_9": 9.026,
     "banked_half": false,
     "closed": 0
   },
@@ -64,19 +64,33 @@
     "closed_count": 0,
     "closed_pnl": 0,
     "last_signal": {
-      "price": 48505.04,
-      "ema75": 48906.14,
-      "ema300": 47851.28,
-      "rsi": 43.99,
+      "price": 48528.89,
+      "ema75": 48906.77,
+      "ema300": 47851.44,
+      "rsi": 44.55,
       "trend_up": true
     }
+  },
+  "mc": {
+    "p5_end": 75.89,
+    "median_end": 90.87,
+    "p95_end": 109.46,
+    "paths": 1000,
+    "horizon_trades": 50,
+    "live_curve_indexed": [
+      100.0,
+      88.89,
+      77.78
+    ],
+    "live_closed_pnl": -2.0,
+    "live_label": "live closed P&L on ~$9 bankroll, indexed to 100"
   },
   "early": [
     {
       "symbol": "WRAW",
       "proj_score": 89.2,
-      "change_pct": -23.0,
-      "liq": 5256,
+      "change_pct": -22.3,
+      "liq": 5280,
       "dangers": []
     },
     {
@@ -126,6 +140,6 @@
     "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 01:20 PM ET",
-  "updated_ts": 1798482027
+  "updated": "Dec 28 01:32 PM ET",
+  "updated_ts": 1798482760
 }

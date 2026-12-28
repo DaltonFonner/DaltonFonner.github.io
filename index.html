@@ -80,6 +80,13 @@
           font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);
           white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ticker .dot{width:7px;height:7px;flex-shrink:0}
+  .badge.warn{background:rgba(251,191,36,.14);color:var(--amber)}
+  .badge.alert{background:rgba(248,113,113,.14);color:var(--red)}
+  .mc-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+             margin-top:8px;font-size:10.5px;color:var(--muted)}
+  .mc-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;
+               margin-right:4px;vertical-align:-1px}
+  #mcCone{height:145px}
 </style>
 </head>
 <body>
@@ -121,6 +128,18 @@
   </div>
 
   <div class="ticker"><span class="dot" id="tickerDot"></span><span id="tickerText">V1.0 ENGINE LOCKED</span></div>
+
+  <div class="card">
+    <h2>🎲 Monte Carlo Envelope <span class="badge grey" id="mcBadge">—</span></h2>
+    <canvas id="mcCone" width="700" height="290"></canvas>
+    <div class="mc-legend">
+      <span><i style="background:rgba(52,211,153,.55)"></i>p95 109.46</span>
+      <span><i style="background:var(--muted)"></i>median 90.87</span>
+      <span><i style="background:rgba(248,113,113,.55)"></i>p5 75.89</span>
+      <span><i style="background:var(--green)"></i>live (closed, ~$9 → 100)</span>
+    </div>
+    <div class="note" id="mcNote">1,000-path v1.0 baseline, $100 start. Live curve = closed P&amp;L only, indexed.</div>
+  </div>
 
   <div class="grid">
     <div class="stat"><div class="k">WALLET</div><div class="v" id="walletUsd">—</div><div class="s" id="walletSol">— SOL</div></div>
@@ -244,6 +263,61 @@ function renderBankProgress(){
   $("bankTo").textContent = money(bankTrigger);
 }
 
+// Monte Carlo cone vs live closed-P&L curve (indexed, honest label)
+function renderMcCone(d){
+  const cv = $("mcCone"), mc = d && d.mc;
+  if (!cv || !mc || !Array.isArray(mc.live_curve_indexed)) return;
+  const live = mc.live_curve_indexed.length ? mc.live_curve_indexed : [100];
+  const H = mc.horizon_trades || 50, N = Math.max(H, live.length - 1);
+  const p5 = [], med = [], p95 = [];
+  for (let i = 0; i <= N; i++){
+    const frac = i / H, sq = Math.sqrt(Math.min(frac, 1));
+    const m = 100 + ((mc.median_end ?? 90.87) - 100) * Math.min(frac, 1);
+    med.push(m);
+    p95.push(m + ((mc.p95_end ?? 109.46) - (mc.median_end ?? 90.87)) * sq);
+    p5.push(m - ((mc.median_end ?? 90.87) - (mc.p5_end ?? 75.89)) * sq);
+  }
+  const ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+  const padL = 64, padR = 16, padT = 16, padB = 24;
+  const all = [...p5, ...p95, ...live];
+  const minY = Math.floor(Math.min(...all) - 3), maxY = Math.ceil(Math.max(...all) + 3);
+  const X = i => padL + i / N * (w - padL - padR);
+  const Y = v => padT + (h - padT - padB) * (1 - (v - minY) / (maxY - minY));
+  ctx.clearRect(0, 0, w, h);
+  ctx.beginPath();
+  p95.forEach((v,i)=> i ? ctx.lineTo(X(i),Y(v)) : ctx.moveTo(X(i),Y(v)));
+  for (let i = N; i >= 0; i--) ctx.lineTo(X(i), Y(p5[i]));
+  ctx.closePath(); ctx.fillStyle = "rgba(52,211,153,.08)"; ctx.fill();
+  const line = (pts, color, dash) => {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2;
+    ctx.setLineDash(dash || []); ctx.beginPath();
+    pts.forEach((v,i)=> i ? ctx.lineTo(X(i),Y(v)) : ctx.moveTo(X(i),Y(v)));
+    ctx.stroke(); ctx.restore();
+  };
+  line(p95, "rgba(52,211,153,.5)", [6,6]);
+  line(med, "rgba(139,152,168,.7)", [8,8]);
+  line(p5, "rgba(248,113,113,.5)", [6,6]);
+  line(live, "#34d399"); ctx.lineWidth = 3;
+  const li = live.length - 1, lv = live[li];
+  ctx.fillStyle = "#34d399"; ctx.beginPath();
+  ctx.arc(X(li), Y(lv), 6, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#8b98a8"; ctx.font = "20px ui-monospace,Menlo,monospace";
+  ctx.fillText(String(maxY), 6, padT + 14);
+  ctx.fillText("100", 6, Y(100) + 6);
+  ctx.fillText(String(minY), 6, h - padB + 6);
+  const badge = $("mcBadge");
+  if (badge){
+    if (lv < p5[li]){ badge.textContent = "BELOW P5"; badge.className = "badge alert"; }
+    else if (lv < med[li]){ badge.textContent = "IN CONE (LOWER)"; badge.className = "badge warn"; }
+    else { badge.textContent = "ABOVE MEDIAN"; badge.className = "badge green"; }
+  }
+  const note = $("mcNote");
+  if (note) note.textContent =
+    `${(mc.paths||1000).toLocaleString()}-path v1.0 baseline ($100 start, bear-drift data). ` +
+    `Live: closed P&L ${fmt(mc.live_closed_pnl||0)} on ~$9 bankroll indexed to 100 — ` +
+    `small sample, cone is the survival envelope, not a promise.`;
+}
+
 fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   walletSol = d.wallet_sol || 0;
   $("walletSol").textContent = walletSol.toFixed(4) + " SOL";
@@ -338,6 +412,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   $("tickerText").textContent = tick.join(" · ");
 
   renderWallet(); renderBankProgress(); renderPnlBadge();
+  try { renderMcCone(d); } catch(e){}
 }).catch(() => { $("updated").textContent = "Snapshot unavailable — open via Telegram /app"; });
 
 // Countdown to top of next hour (hourly scan), 1s tick
