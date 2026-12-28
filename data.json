@@ -54,6 +54,7 @@
       "banked_half": false,
       "banked_usd": null,
       "opened_at": "2026-12-28T17:37:51.341540+00:00",
+      "signature": "2y4PtvaWpXb13176DbMRxpRyC2LsjXb4p9tzL6BfeYDWTHYJjpMoemS5rN56uLVBcnvq2s4BfrRCCNaLN14YTr8o",
       "bank_trigger": 51064,
       "stop_approx": 47063,
       "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
@@ -84,6 +85,35 @@
     ],
     "live_closed_pnl": -2.0,
     "live_label": "live closed P&L on ~$9 bankroll, indexed to 100"
+  },
+  "proof": {
+    "net_pnl": -2.0,
+    "net_pct": -22.22,
+    "bankroll_usd": 9.0,
+    "profit_factor": 0.0,
+    "wins": 0,
+    "losses": 2,
+    "closed_count": 2,
+    "max_drawdown_pct": 22.2,
+    "any_signature": false,
+    "ledger": [
+      {
+        "symbol": "OLANO",
+        "pnl": -1.0,
+        "reason": "liquidity collapse ($0 left)",
+        "closed_at": "2026-12-28T10:21:31+00:00",
+        "signature": null,
+        "kind": "meme"
+      },
+      {
+        "symbol": "US.CUBA",
+        "pnl": -1.0,
+        "reason": "liquidity pulled (rug) \u2014 Jupiter no quote, written off",
+        "closed_at": "2026-12-28T07:47:16.489648+00:00",
+        "signature": null,
+        "kind": "meme"
+      }
+    ]
   },
   "early": [
     {
@@ -140,6 +170,6 @@
     "closed": 1,
     "wins": 0
   },
-  "updated": "Dec 28 01:34 PM ET",
-  "updated_ts": 1798482846
+  "updated": "Dec 28 01:40 PM ET",
+  "updated_ts": 1798483231
 }

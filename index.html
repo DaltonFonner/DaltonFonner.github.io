@@ -87,6 +87,23 @@
   .mc-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;
                margin-right:4px;vertical-align:-1px}
   #mcCone{height:145px}
+  .proof-big{font-size:34px;font-weight:900;line-height:1.05}
+  .proof-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .proof-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .proof-kpis .k{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+  .proof-kpis .v{font-size:19px;font-weight:850;margin-top:3px}
+  .ledger-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;
+              border-bottom:1px solid var(--line);font-size:14px}
+  .ledger-row:last-child{border-bottom:none;padding-bottom:0}
+  .ledger-row a{color:var(--btc);text-decoration:none;font-weight:750}
+  .rangebar{position:relative;height:10px;border-radius:99px;margin:16px 0 6px;
+            background:linear-gradient(90deg,rgba(248,113,113,.55),var(--card2) 36%,rgba(52,211,153,.55))}
+  .rangebar .mark{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px;background:var(--text)}
+  .rangebar .live{position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;
+                  background:var(--btc);border:2px solid var(--bg);transform:translateX(-7px);
+                  box-shadow:0 0 8px rgba(247,147,26,.7);transition:left .6s}
+  .range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+  #chart{height:170px}
 </style>
 </head>
 <body>
@@ -99,6 +116,24 @@
 
 <!-- HOME -->
 <section id="page-home">
+  <div class="card" id="proofCard">
+    <h2>🧾 Proof of Performance <span class="badge green" id="proofPill" style="display:none">✓ SOLSCAN AUDITED</span></h2>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <div class="proof-big" id="proofPct">—</div>
+        <div class="proof-sub" id="proofUsd">net realized, closed trades only</div>
+      </div>
+      <div class="proof-sub" id="proofWallet" style="text-align:right">wallet —</div>
+    </div>
+    <div class="proof-kpis">
+      <div><div class="k">PROFIT FACTOR</div><div class="v" id="proofPf">—</div></div>
+      <div><div class="k">WIN RATE</div><div class="v" id="proofWr">—</div></div>
+      <div><div class="k">MAX DRAWDOWN</div><div class="v" id="proofDd">—</div></div>
+    </div>
+    <div id="proofLedger" style="margin-top:8px"></div>
+    <div class="note">Closed trades only — deposits/withdrawals excluded, open positions not counted. Past performance does not guarantee future results; crypto trading carries risk of loss.</div>
+  </div>
+
   <div class="card hero">
     <h2>₿ BTC Swing · Main Engine <span class="badge" id="btcBadge">—</span></h2>
     <div class="price" id="btcPrice">$— <small>BTC/USD live</small></div>
@@ -116,6 +151,11 @@
     <div class="progress-label" id="bankLabel" style="display:none">
       <span id="bankFrom"></span><span>bank half →</span><span id="bankTo"></span>
     </div>
+    <div id="posRange" style="display:none">
+      <div class="rangebar"><div class="mark" id="rangeEntry"></div><div class="live" id="rangeLive"></div></div>
+      <div class="range-labels"><span id="rangeStop">stop</span><span id="rangeCushion">cushion —</span><span id="rangeBank">bank half</span></div>
+    </div>
+    <div class="row"><span class="k">Capital split</span><span class="v" id="capSplit">—</span></div>
     <div class="row"><span class="k">Paper engine</span><span class="v" id="btcPaper">—</span></div>
     <div class="row"><span class="k">Rules v1.0</span><span class="v">bank half +5% net · ATR stop · trend exit</span></div>
   </div>
@@ -250,6 +290,55 @@ function renderPnlBadge(){
   el.innerHTML = `<span class="${cls(pnl)}">${fmt(pnl)} (${pct>=0?"+":""}${pct.toFixed(2)}%)</span> <small>unrealized, net of est. exit fee${btcPos.stage==="STAGE_2_RUNNER" ? " · runner" : ""}</small>`;
 }
 
+function renderProof(d){
+  const p = d.proof; if (!p) return;
+  const pct = $("proofPct");
+  pct.textContent = (p.net_pct>=0?"+":"") + p.net_pct.toFixed(2) + "%";
+  pct.className = "proof-big " + cls(p.net_pct);
+  $("proofUsd").textContent = fmt(p.net_pnl) +
+    ` net realized (closed only, on ~$${p.bankroll_usd} bankroll, after fees)`;
+  const w = d.wallet || "";
+  $("proofWallet").textContent = w ? "wallet " + w.slice(0,4) + "…" + w.slice(-4) : "";
+  $("proofPf").textContent = p.profit_factor != null ? p.profit_factor.toFixed(2)
+    : (p.wins > 0 ? "∞" : "—");
+  $("proofWr").textContent = p.closed_count
+    ? Math.round(p.wins/p.closed_count*100) + "% (" + p.wins + "W/" + p.losses + "L)" : "—";
+  $("proofDd").textContent = "-" + p.max_drawdown_pct.toFixed(1) + "%";
+  if (p.any_signature) $("proofPill").style.display = "";
+  const rows = (p.ledger||[]).map(t => {
+    const link = t.signature
+      ? `<a href="https://solscan.io/tx/${t.signature}" target="_blank" rel="noopener">Solscan ↗</a>`
+      : `<span style="color:var(--muted)">written off, no exit tx</span>`;
+    return `<div class="ledger-row"><span>$${t.symbol}<br><small style="color:var(--muted)">${t.reason||""}</small><br>${link}</span>
+      <span class="${cls(t.pnl)}" style="font-weight:800">${fmt(t.pnl)}</span></div>`;
+  }).join("");
+  const open = d.btc_live && d.btc_live.position;
+  const openRow = open && open.signature
+    ? `<div class="ledger-row"><span>₿ BTC live BUY (open)<br><a href="https://solscan.io/tx/${open.signature}" target="_blank" rel="noopener">entry tx on Solscan ↗</a></span><span style="font-weight:800">$${open.cost_usd.toFixed(2)}</span></div>` : "";
+  $("proofLedger").innerHTML = openRow + rows ||
+    '<div class="empty">No closed trades yet.</div>';
+}
+function renderPositionHealth(){
+  const el = $("posRange"); if (!el) return;
+  if (!btcPos || !btcPos.entry_btc || !btcPos.bank_trigger || !btcPos.stop_approx){
+    el.style.display = "none"; return;
+  }
+  el.style.display = "";
+  const stop = btcPos.stop_approx, bank = btcPos.bank_trigger, entry = btcPos.entry_btc;
+  const posOf = v => Math.max(0, Math.min(100, (v-stop)/(bank-stop)*100));
+  $("rangeEntry").style.left = posOf(entry) + "%";
+  $("rangeStop").textContent = "stop ~" + money(stop);
+  $("rangeBank").textContent = "bank " + money(bank);
+  if (btcNow){
+    $("rangeLive").style.left = posOf(btcNow) + "%";
+    const cushion = (btcNow/stop - 1) * 100;
+    $("rangeCushion").innerHTML = "live " + money(btcNow) +
+      ` · <span class="${cls(cushion)}">${cushion>=0?"+":""}${cushion.toFixed(2)}% above stop</span>`;
+  }
+  const free = solUsd && walletSol ? solUsd*walletSol : null;
+  $("capSplit").textContent = "$" + (btcPos.cost_basis_usd ?? btcPos.cost_usd).toFixed(2) +
+    " cbBTC deployed" + (free != null ? " · $" + free.toFixed(2) + " free SOL" : "");
+}
 function renderWallet(){
   if (solUsd && walletSol) $("walletUsd").textContent = "$" + (solUsd*walletSol).toFixed(2);
 }
@@ -412,7 +501,11 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   $("tickerText").textContent = tick.join(" · ");
 
   renderWallet(); renderBankProgress(); renderPnlBadge();
+  try { renderProof(d); } catch(e){}
+  try { renderPositionHealth(); } catch(e){}
   try { renderMcCone(d); } catch(e){}
+  try { const a=document.querySelector(".tf-btn.active");
+        loadChart(a ? a.dataset.tf : 3600); } catch(e){}
 }).catch(() => { $("updated").textContent = "Snapshot unavailable — open via Telegram /app"; });
 
 // Countdown to top of next hour (hourly scan), 1s tick
@@ -430,32 +523,63 @@ function refreshBtc(){
   fetch("https://api.exchange.coinbase.com/products/BTC-USD/ticker").then(r=>r.json())
     .then(t => { btcNow = Number(t.price);
       $("btcPrice").innerHTML = money(btcNow) + " <small>BTC/USD live</small>";
-      renderBankProgress(); renderPnlBadge(); }).catch(()=>{});
+      renderBankProgress(); renderPnlBadge(); renderPositionHealth(); }).catch(()=>{});
 }
 refreshBtc();
 setInterval(() => { if (document.visibilityState === "visible") refreshBtc(); }, 30000);
 fetch("https://api.exchange.coinbase.com/products/SOL-USD/ticker").then(r=>r.json())
-  .then(t => { solUsd = Number(t.price); renderWallet(); }).catch(()=>{});
+  .then(t => { solUsd = Number(t.price); renderWallet(); renderPositionHealth(); }).catch(()=>{});
 // Timeframe switcher — visual only; engine stays locked on 1h v1.0
 function loadChart(granularity){
 fetch("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=" + granularity)
   .then(r=>r.json()).then(rows => {
-    const closes = rows.slice(0,48).reverse().map(c=>c[4]);
-    if (closes.length < 2) return;
-    const cv = $("chart"), ctx = cv.getContext("2d");
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    const min = Math.min(...closes), max = Math.max(...closes), pad = (max-min)*.12 || 1;
+    // Coinbase rows: [time, low, high, open, close, volume]
+    const candles = rows.slice(0,48).reverse()
+      .map(c=>({t:c[0], lo:c[1], hi:c[2], o:c[3], cl:c[4]}));
+    if (candles.length < 2) return;
+    const cv = $("chart"), ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    let min = Math.min(...candles.map(c=>c.lo)), max = Math.max(...candles.map(c=>c.hi));
+    // Include position lines in scale so entry/bank/stop always visible
+    if (btcPos){
+      [btcPos.entry_btc, btcPos.bank_trigger, btcPos.stop_approx]
+        .forEach(v => { if (v){ min = Math.min(min, v); max = Math.max(max, v); } });
+    }
+    const pad = (max-min)*.08 || 1; min -= pad; max += pad;
+    const padR = 150, plotW = w - padR;
+    const Y = v => h - (v-min)/(max-min)*h;
     ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;
-    for (let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(0,cv.height*i/4);
-      ctx.lineTo(cv.width,cv.height*i/4); ctx.stroke(); }
-    const up = closes[closes.length-1] >= closes[0];
-    ctx.beginPath(); ctx.lineWidth = 3;
-    ctx.strokeStyle = up ? "#34d399" : "#f87171";
-    closes.forEach((v,i)=>{
-      const x = i/(closes.length-1)*cv.width;
-      const y = cv.height - (v-min+pad)/(max-min+2*pad)*cv.height;
-      i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
-    }); ctx.stroke();
+    for (let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(0,h*i/4);
+      ctx.lineTo(plotW,h*i/4); ctx.stroke(); }
+    const step = plotW / candles.length, bw = Math.max(3, step*.62);
+    candles.forEach((c,i)=>{
+      const x = i*step + step/2, up = c.cl >= c.o;
+      ctx.strokeStyle = ctx.fillStyle = up ? "#34d399" : "#f87171";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, Y(c.hi)); ctx.lineTo(x, Y(c.lo)); ctx.stroke();
+      const y1 = Y(Math.max(c.o,c.cl)), y2 = Y(Math.min(c.o,c.cl));
+      ctx.fillRect(x-bw/2, y1, bw, Math.max(2, y2-y1));
+    });
+    // Position lines: bank half / entry / ATR stop
+    if (btcPos){
+      const lines = [
+        [btcPos.bank_trigger, "#34d399", [8,6], "BANK +5%"],
+        [btcPos.entry_btc, "#eef2f6", [], "ENTRY"],
+        [btcPos.stop_approx, "#f87171", [8,6], "STOP ~-3%"]];
+      ctx.font = "bold 19px -apple-system,sans-serif";
+      lines.forEach(([v,color,dash,label])=>{
+        if (!v) return;
+        ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2;
+        ctx.setLineDash(dash); ctx.beginPath();
+        ctx.moveTo(0, Y(v)); ctx.lineTo(plotW, Y(v)); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = color;
+        ctx.fillText(label, plotW+8, Y(v)-2);
+        ctx.font = "18px ui-monospace,Menlo,monospace";
+        ctx.fillText(money(v), plotW+8, Y(v)+20);
+        ctx.font = "bold 19px -apple-system,sans-serif";
+        ctx.restore();
+      });
+    }
   }).catch(()=>{});
 }
 document.querySelectorAll(".tf-btn").forEach(btn =>
