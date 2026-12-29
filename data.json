@@ -3,9 +3,11 @@
   "paused": false,
   "stopped": false,
   "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
-  "wallet_sol": 0.0411,
+  "wallet_sol": 0.0399,
+  "wallet_usdt": 19.0,
+  "wallet_total_usd": 26.25,
   "banked_pnl": -2.0,
-  "today_pnl": -2.0,
+  "today_pnl": 0,
   "positions": [],
   "closed": [
     {
@@ -35,7 +37,7 @@
   "losses": 2,
   "win_rate": 0.0,
   "open_position": null,
-  "last_scan": "238 candidates, 1 passing",
+  "last_scan": "283 candidates, 0 passing",
   "btc": {
     "equity": 100.2098,
     "trend": "up",
@@ -175,6 +177,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 28 07:45 PM ET",
-  "updated_ts": 1798505118
+  "updated": "Dec 29 01:46 AM ET",
+  "updated_ts": 1798508791
 }
