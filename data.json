@@ -170,11 +170,11 @@
     "avg_adverse_pct": 0.116
   },
   "scalp": {
-    "equity": 4.44,
+    "equity": 2.92,
     "position": null,
-    "closed": 3,
+    "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 28 04:49 PM ET",
-  "updated_ts": 1798494594
+  "updated": "Dec 28 07:45 PM ET",
+  "updated_ts": 1798505118
 }
