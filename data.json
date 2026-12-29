@@ -147,20 +147,27 @@
       "velocity": null
     },
     {
+      "symbol": "SUCHIR",
+      "proj_score": 85.2,
+      "change_pct": 0.0,
+      "liq": 22844,
+      "dangers": [],
+      "velocity": {
+        "buys_15m": 0,
+        "sol_in_15m": 0.0,
+        "unique_buyers_15m": 0,
+        "sigs_15m": 30,
+        "sampled": 10,
+        "adj": -2,
+        "proxy": "mint-mentions",
+        "at": "2026-12-29T01:46:38.715243+00:00"
+      }
+    },
+    {
       "symbol": "CAP",
       "proj_score": 84.3,
       "change_pct": 0.0,
       "liq": 25152,
-      "dangers": [
-        "Large Amount of LP Unlocked"
-      ],
-      "velocity": null
-    },
-    {
-      "symbol": "CAP",
-      "proj_score": 84.2,
-      "change_pct": 0.0,
-      "liq": 15671,
       "dangers": [
         "Large Amount of LP Unlocked"
       ],
@@ -177,6 +184,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 29 01:46 AM ET",
-  "updated_ts": 1798508791
+  "updated": "Dec 29 01:48 AM ET",
+  "updated_ts": 1798508915
 }

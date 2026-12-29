@@ -112,6 +112,15 @@
   .proof-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
   .proof-kpis .k{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)}
   .proof-kpis .v{font-size:19px;font-weight:850;margin-top:3px}
+  .card.wallet-card{border-color:rgba(52,211,153,.55);
+             background:linear-gradient(160deg,#10231b 0%,var(--card) 60%)}
+  .wallet-total{font-size:52px;font-weight:950;line-height:1.02;letter-spacing:-.5px}
+  .wallet-total small{font-size:16px;color:var(--muted);font-weight:750}
+  .wallet-rows{margin-top:12px}
+  .wallet-rows .row{font-size:17px;padding:11px 0}
+  .wallet-rows .v{font-size:19px;font-weight:900}
+  .wallet-addr{margin-top:12px;font-family:ui-monospace,Menlo,monospace;
+               font-size:13px;color:var(--muted)}
   .ledger-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;
               border-bottom:1px solid var(--line);font-size:14px}
   .ledger-row:last-child{border-bottom:none;padding-bottom:0}
@@ -152,6 +161,17 @@
     </div>
     <div id="proofLedger" style="margin-top:8px"></div>
     <div class="note">Closed trades only — deposits/withdrawals excluded, open positions not counted. Past performance does not guarantee future results; crypto trading carries risk of loss.</div>
+  </div>
+
+  <div class="card wallet-card" id="walletCard">
+    <h2>💰 Wallet Status</h2>
+    <div class="wallet-total" id="walletTotalBig">$— <small>total</small></div>
+    <div class="wallet-rows">
+      <div class="row"><span class="k">USDT reserve</span><span class="v" id="walletUsdtRow">$—</span></div>
+      <div class="row"><span class="k">Free SOL</span><span class="v" id="walletSolRow">— SOL</span></div>
+      <div class="row"><span class="k">cbBTC deployed</span><span class="v" id="walletBtcRow">$—</span></div>
+    </div>
+    <div class="wallet-addr" id="walletAddrMasked">C5KN…Wi89</div>
   </div>
 
   <div class="card hero">
@@ -337,7 +357,7 @@ const money = n => "$" + Number(n).toLocaleString(undefined,{maximumFractionDigi
 const fmt = n => (n >= 0 ? "+$" : "-$") + Math.abs(n).toFixed(2);
 const cls = n => n >= 0 ? "pos" : "neg";
 let solUsd = 0, walletSol = 0, btcNow = 0, bankEntry = 0, bankTrigger = 0;
-let walletUsdt = 0, walletTotalSnapshot = null, deployedUsd = 0;
+let walletUsdt = 0, walletTotalSnapshot = null, deployedUsd = 0, walletMasked = "C5KN…Wi89";
 let btcPos = null;
 function renderPnlBadge(){
   const el = $("pnlBadge"); if (!el) return;
@@ -403,6 +423,15 @@ function renderWallet(){
     ? walletUsdt + free + deployedUsd
     : walletTotalSnapshot;
   if (total != null) $("walletUsd").textContent = "$" + total.toFixed(2);
+  // Prominent wallet card (top of Home)
+  const big = $("walletTotalBig");
+  if (big) big.innerHTML = (total != null ? "$" + total.toFixed(2) : "$—") + " <small>total</small>";
+  const ur = $("walletUsdtRow"); if (ur) ur.textContent = "$" + walletUsdt.toFixed(2);
+  const sr = $("walletSolRow");
+  if (sr) sr.textContent = walletSol.toFixed(4) + " SOL" +
+    (free != null ? " · $" + free.toFixed(2) : "");
+  const br = $("walletBtcRow"); if (br) br.textContent = "$" + deployedUsd.toFixed(2);
+  const am = $("walletAddrMasked"); if (am) am.textContent = walletMasked;
   $("walletSol").textContent =
     "$" + walletUsdt.toFixed(2) + " USDT · " + walletSol.toFixed(4) + " SOL" +
     (deployedUsd ? " · $" + deployedUsd.toFixed(2) + " cbBTC" : "");
@@ -484,6 +513,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   walletTotalSnapshot = d.wallet_total_usd != null ? d.wallet_total_usd : null;
   deployedUsd = (d.btc_live && d.btc_live.position)
     ? (d.btc_live.position.cost_basis_usd ?? d.btc_live.position.cost_usd ?? 0) : 0;
+  if (d.wallet) walletMasked = d.wallet.slice(0,4) + "…" + d.wallet.slice(-4);
   renderWallet();
   $("walletAddr").textContent = d.wallet || "—";
   $("updated").textContent = "Snapshot updated " + (d.updated || "—");
