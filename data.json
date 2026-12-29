@@ -7,7 +7,7 @@
   "wallet_usdt": 19.0,
   "wallet_total_usd": 26.25,
   "banked_pnl": -2.0,
-  "today_pnl": 0,
+  "today_pnl": -2.0,
   "positions": [],
   "closed": [
     {
@@ -184,6 +184,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 29 01:51 AM ET",
-  "updated_ts": 1798509085
+  "updated": "Dec 28 08:52 PM ET",
+  "updated_ts": 1798509148
 }
