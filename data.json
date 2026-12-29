@@ -37,7 +37,7 @@
   "losses": 2,
   "win_rate": 0.0,
   "open_position": null,
-  "last_scan": "283 candidates, 0 passing",
+  "last_scan": "0 candidates, 0 passing",
   "btc": {
     "equity": 100.2098,
     "trend": "up",
@@ -184,6 +184,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 29 01:48 AM ET",
-  "updated_ts": 1798508915
+  "updated": "Dec 29 01:51 AM ET",
+  "updated_ts": 1798509085
 }

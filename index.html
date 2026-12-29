@@ -114,8 +114,15 @@
   .proof-kpis .v{font-size:19px;font-weight:850;margin-top:3px}
   .card.wallet-card{border-color:rgba(52,211,153,.55);
              background:linear-gradient(160deg,#10231b 0%,var(--card) 60%)}
+  .wallet-headline{display:flex;align-items:center;gap:14px}
+  .wallet-icon{flex:0 0 auto;width:58px;height:58px;border-radius:16px;display:flex;
+               align-items:center;justify-content:center;font-size:34px;line-height:1;
+               background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.65);
+               box-shadow:0 0 18px rgba(52,211,153,.22)}
   .wallet-total{font-size:52px;font-weight:950;line-height:1.02;letter-spacing:-.5px}
-  .wallet-total small{font-size:16px;color:var(--muted);font-weight:750}
+  .wallet-total small{display:block;margin-top:4px;font-size:14px;color:var(--green);
+                      font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+  .wallet-total-line{margin-top:8px;font-size:15px;color:var(--muted);font-weight:750}
   .wallet-rows{margin-top:12px}
   .wallet-rows .row{font-size:17px;padding:11px 0}
   .wallet-rows .v{font-size:19px;font-weight:900}
@@ -165,7 +172,11 @@
 
   <div class="card wallet-card" id="walletCard">
     <h2>💰 Wallet Status</h2>
-    <div class="wallet-total" id="walletTotalBig">$— <small>total</small></div>
+    <div class="wallet-headline">
+      <span class="wallet-icon" aria-hidden="true">👛</span>
+      <div class="wallet-total" id="walletLiquidBig">$— <small>liquid / available</small></div>
+    </div>
+    <div class="wallet-total-line" id="walletTotalLine">$— total incl. cbBTC deployed</div>
     <div class="wallet-rows">
       <div class="row"><span class="k">USDT reserve</span><span class="v" id="walletUsdtRow">$—</span></div>
       <div class="row"><span class="k">Free SOL</span><span class="v" id="walletSolRow">— SOL</span></div>
@@ -417,15 +428,23 @@ function renderPositionHealth(){
   renderWallet();
 }
 function renderWallet(){
-  // Full balances: USDT reserve + free SOL (live price) + deployed cbBTC.
+  // Liquid/available = USDT reserve + free SOL (live price).
+  // Total adds deployed cbBTC cost basis as a secondary figure.
   const free = solUsd && walletSol ? solUsd*walletSol : null;
+  const liquid = free != null
+    ? walletUsdt + free
+    : (walletTotalSnapshot != null ? walletTotalSnapshot - deployedUsd : null);
   const total = free != null
-    ? walletUsdt + free + deployedUsd
+    ? liquid + deployedUsd
     : walletTotalSnapshot;
   if (total != null) $("walletUsd").textContent = "$" + total.toFixed(2);
-  // Prominent wallet card (top of Home)
-  const big = $("walletTotalBig");
-  if (big) big.innerHTML = (total != null ? "$" + total.toFixed(2) : "$—") + " <small>total</small>";
+  // Prominent wallet card (top of Home): liquid headline, total secondary.
+  const big = $("walletLiquidBig");
+  if (big) big.innerHTML = (liquid != null ? "$" + liquid.toFixed(2) : "$—") +
+    " <small>liquid / available</small>";
+  const totalLine = $("walletTotalLine");
+  if (totalLine) totalLine.textContent =
+    (total != null ? "$" + total.toFixed(2) : "$—") + " total incl. cbBTC deployed";
   const ur = $("walletUsdtRow"); if (ur) ur.textContent = "$" + walletUsdt.toFixed(2);
   const sr = $("walletSolRow");
   if (sr) sr.textContent = walletSol.toFixed(4) + " SOL" +
