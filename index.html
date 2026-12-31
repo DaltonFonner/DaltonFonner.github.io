@@ -170,6 +170,13 @@
     <div class="note">Closed trades only — deposits/withdrawals excluded, open positions not counted. Past performance does not guarantee future results; crypto trading carries risk of loss.</div>
   </div>
 
+
+  <div class="card" id="shadowCard">
+    <h2>👥 Shadow Book <span class="badge grey">fake money · zero capital</span></h2>
+    <div id="shadowBody"><div class="empty">Loading…</div></div>
+    <div class="note">8 established coins, bank-all scalp rules. Copy-live stays locked until 3+ winning closes, positive total P&amp;L, and EV ≥ +0.50%. Past performance does not guarantee future results.</div>
+  </div>
+
   <div class="card wallet-card" id="walletCard">
     <h2>💰 Wallet Status</h2>
     <div class="wallet-headline">
@@ -378,6 +385,18 @@ function renderPnlBadge(){
   const net = basis * (btcNow / btcPos.entry_btc) * (1 - 0.0015); // exit-fee buffer
   const pnl = net - basis, pct = basis ? pnl / basis * 100 : 0;
   el.innerHTML = `<span class="${cls(pnl)}">${fmt(pnl)} (${pct>=0?"+":""}${pct.toFixed(2)}%)</span> <small>unrealized, net of est. exit fee${btcPos.stage==="STAGE_2_RUNNER" ? " · runner" : ""}</small>`;
+}
+
+
+function renderShadow(d){
+  const sh = d.shadow; if (!sh) return;
+  const rows = (sh.recent||[]).map(t =>
+    `<div class="ledger-row"><span>$${t.symbol}<br><small style="color:var(--muted)">${t.reason||""}</small></span><span class="${cls(t.pnl)}">${fmt(t.pnl)}</span></div>`).join("");
+  $("shadowBody").innerHTML =
+    `<div class="row"><span class="k">Record</span><span class="v">${sh.wins}W / ${sh.losses}L · net ${fmt(sh.net_pnl)} fake</span></div>` +
+    `<div class="row"><span class="k">Open</span><span class="v">${(sh.open||[]).join(", ") || "none"}</span></div>` +
+    (sh.demoted && sh.demoted.length ? `<div class="row"><span class="k">Demoted</span><span class="v">${sh.demoted.join(", ")}</span></div>` : "") +
+    rows;
 }
 
 function renderProof(d){
@@ -634,6 +653,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
 
   renderWallet(); renderBankProgress(); renderPnlBadge();
   try { renderProof(d); } catch(e){}
+  try { renderShadow(d); } catch(e){}
   try { renderPositionHealth(); } catch(e){}
   try { renderMcCone(d); } catch(e){}
   try { const a=document.querySelector(".tf-btn.active");

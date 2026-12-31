@@ -3,11 +3,11 @@
   "paused": false,
   "stopped": false,
   "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
-  "wallet_sol": 0.0399,
-  "wallet_usdt": 19.0,
-  "wallet_total_usd": 26.25,
+  "wallet_sol": 0.0629,
+  "wallet_usdt": 0.0,
+  "wallet_total_usd": 6.28,
   "banked_pnl": -2.0,
-  "today_pnl": -2.0,
+  "today_pnl": 0,
   "positions": [],
   "closed": [
     {
@@ -39,13 +39,13 @@
   "open_position": null,
   "last_scan": "0 candidates, 0 passing",
   "btc": {
-    "equity": 100.2098,
+    "equity": 103.0432,
     "trend": "up",
-    "holding": true,
-    "entry": 48359.92,
-    "equity_9": 9.0189,
+    "holding": false,
+    "entry": null,
+    "equity_9": 9.2739,
     "banked_half": false,
-    "closed": 0
+    "closed": 1
   },
   "btc_live": {
     "armed": true,
@@ -53,24 +53,24 @@
     "position": {
       "entry_btc": 48518.95,
       "cost_usd": 4.86,
-      "banked_half": false,
-      "banked_usd": null,
+      "banked_half": true,
+      "banked_usd": 2.57,
       "opened_at": "2026-12-28T17:37:51.341540+00:00",
       "signature": "2y4PtvaWpXb13176DbMRxpRyC2LsjXb4p9tzL6BfeYDWTHYJjpMoemS5rN56uLVBcnvq2s4BfrRCCNaLN14YTr8o",
       "bank_trigger": 51064,
       "stop_approx": 46093,
       "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
-      "token_qty_approx": 0.0001002,
-      "cost_basis_usd": 4.86,
-      "stage": "STAGE_1_ARMED"
+      "token_qty_approx": 5.01e-05,
+      "cost_basis_usd": 2.43,
+      "stage": "STAGE_2_RUNNER"
     },
     "closed_count": 0,
     "closed_pnl": 0,
     "last_signal": {
-      "price": 48537.87,
-      "ema75": 48907.01,
-      "ema300": 47851.5,
-      "rsi": 44.77,
+      "price": 50849.52,
+      "ema75": 48808.49,
+      "ema300": 48000.03,
+      "rsi": 74.72,
       "trend_up": true
     }
   },
@@ -83,22 +83,31 @@
     "live_curve_indexed": [
       100.0,
       88.89,
-      77.78
+      77.78,
+      79.33
     ],
-    "live_closed_pnl": -2.0,
+    "live_closed_pnl": -1.86,
     "live_label": "live closed P&L on ~$9 bankroll, indexed to 100"
   },
   "proof": {
-    "net_pnl": -2.0,
-    "net_pct": -22.22,
+    "net_pnl": -1.86,
+    "net_pct": -20.67,
     "bankroll_usd": 9.0,
-    "profit_factor": 0.0,
-    "wins": 0,
+    "profit_factor": 0.07,
+    "wins": 1,
     "losses": 2,
-    "closed_count": 2,
+    "closed_count": 3,
     "max_drawdown_pct": 22.2,
     "any_signature": false,
     "ledger": [
+      {
+        "symbol": "BTC",
+        "pnl": 0.1393,
+        "reason": "bank half +5% (runner still open)",
+        "closed_at": "2026-12-31T01:19:50+00:00",
+        "signature": null,
+        "kind": "btc-bank"
+      },
       {
         "symbol": "OLANO",
         "pnl": -1.0,
@@ -117,66 +126,44 @@
       }
     ]
   },
-  "early": [
-    {
-      "symbol": "WRAW",
-      "proj_score": 89.2,
-      "change_pct": -22.3,
-      "liq": 5280,
-      "dangers": [],
-      "velocity": null
-    },
-    {
-      "symbol": "FCR",
-      "proj_score": 86.2,
-      "change_pct": 0.0,
-      "liq": 94430,
-      "dangers": [
-        "Large Amount of LP Unlocked"
-      ],
-      "velocity": null
-    },
-    {
-      "symbol": "GPRO",
-      "proj_score": 85.8,
-      "change_pct": 0.0,
-      "liq": 27262,
-      "dangers": [
-        "Large Amount of LP Unlocked"
-      ],
-      "velocity": null
-    },
-    {
-      "symbol": "SUCHIR",
-      "proj_score": 85.2,
-      "change_pct": 0.0,
-      "liq": 22844,
-      "dangers": [],
-      "velocity": {
-        "buys_15m": 0,
-        "sol_in_15m": 0.0,
-        "unique_buyers_15m": 0,
-        "sigs_15m": 30,
-        "sampled": 10,
-        "adj": -2,
-        "proxy": "mint-mentions",
-        "at": "2026-12-29T01:46:38.715243+00:00"
-      }
-    },
-    {
-      "symbol": "CAP",
-      "proj_score": 84.3,
-      "change_pct": 0.0,
-      "liq": 25152,
-      "dangers": [
-        "Large Amount of LP Unlocked"
-      ],
-      "velocity": null
-    }
-  ],
+  "early": [],
   "drift": {
     "fills": 1,
     "avg_adverse_pct": 0.116
+  },
+  "shadow": {
+    "wins": 3,
+    "losses": 1,
+    "net_pnl": -0.1,
+    "open": [
+      "BONK",
+      "WIF"
+    ],
+    "demoted": [
+      "JUP"
+    ],
+    "recent": [
+      {
+        "symbol": "ETH",
+        "pnl": 0.88,
+        "reason": "BANK_ALL_+3%"
+      },
+      {
+        "symbol": "SOL",
+        "pnl": 0.17,
+        "reason": "BANK_ALL_+3%"
+      },
+      {
+        "symbol": "WIF",
+        "pnl": -1.31,
+        "reason": "STOP"
+      },
+      {
+        "symbol": "ETH",
+        "pnl": 0.16,
+        "reason": "BANK_ALL_+3%"
+      }
+    ]
   },
   "scalp": {
     "equity": 2.92,
@@ -184,6 +171,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 28 08:52 PM ET",
-  "updated_ts": 1798509148
+  "updated": "Dec 30 09:23 PM ET",
+  "updated_ts": 1798683781
 }
