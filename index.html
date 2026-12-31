@@ -128,6 +128,10 @@
   .wallet-rows .v{font-size:19px;font-weight:900}
   .wallet-addr{margin-top:12px;font-family:ui-monospace,Menlo,monospace;
                font-size:13px;color:var(--muted)}
+  .scroll-log{max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border,rgba(255,255,255,.08));border-radius:12px;padding:2px 12px;margin-top:8px}
+  .log-row{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;line-height:1.45}
+  .log-row:last-child{border-bottom:none}
+  .log-row small{color:var(--muted)}
   .ledger-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;
               border-bottom:1px solid var(--line);font-size:14px}
   .ledger-row:last-child{border-bottom:none;padding-bottom:0}
@@ -166,7 +170,7 @@
       <div><div class="k">WIN RATE</div><div class="v" id="proofWr">—</div></div>
       <div><div class="k">MAX DRAWDOWN</div><div class="v" id="proofDd">—</div></div>
     </div>
-    <div id="proofLedger" style="margin-top:8px"></div>
+    <div id="proofLedger" class="scroll-log"></div>
     <div class="note">Closed trades only — deposits/withdrawals excluded, open positions not counted. Past performance does not guarantee future results; crypto trading carries risk of loss.</div>
   </div>
 
@@ -175,6 +179,13 @@
     <h2>👥 Shadow Book <span class="badge grey">fake money · zero capital</span></h2>
     <div id="shadowBody"><div class="empty">Loading…</div></div>
     <div class="note">8 established coins, bank-all scalp rules. Copy-live stays locked until 3+ winning closes, positive total P&amp;L, and EV ≥ +0.50%. Past performance does not guarantee future results.</div>
+  </div>
+
+
+  <div class="card" id="journalCard">
+    <h2>📓 Shadow Journal <span class="badge grey">scrollable log</span></h2>
+    <div id="journalLog" class="scroll-log"><div class="empty">Loading…</div></div>
+    <div class="note">Latest entries from the unified journal — every shadow book, copy-live EV decisions, Kronos, and bot restarts. Newest first; scroll for older.</div>
   </div>
 
   <div class="card wallet-card" id="walletCard">
@@ -397,6 +408,17 @@ function renderShadow(d){
     `<div class="row"><span class="k">Open</span><span class="v">${(sh.open||[]).join(", ") || "none"}</span></div>` +
     (sh.demoted && sh.demoted.length ? `<div class="row"><span class="k">Demoted</span><span class="v">${sh.demoted.join(", ")}</span></div>` : "") +
     rows;
+}
+
+
+function renderJournal(d){
+  const rows = d.journal || [];
+  if (!rows.length) return;
+  $("journalLog").innerHTML = rows.map(e => {
+    const t = e.ts ? new Date(e.ts*1000).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}) : "";
+    const msg = e.message ? `<br>${e.message}` : "";
+    return `<div class="log-row"><small>${t}</small> <b>${e.book}</b> · ${e.type}${msg}</div>`;
+  }).join("");
 }
 
 function renderProof(d){
@@ -654,6 +676,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   renderWallet(); renderBankProgress(); renderPnlBadge();
   try { renderProof(d); } catch(e){}
   try { renderShadow(d); } catch(e){}
+  try { renderJournal(d); } catch(e){}
   try { renderPositionHealth(); } catch(e){}
   try { renderMcCone(d); } catch(e){}
   try { const a=document.querySelector(".tf-btn.active");

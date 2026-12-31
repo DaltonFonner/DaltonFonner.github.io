@@ -37,7 +37,7 @@
   "losses": 2,
   "win_rate": 0.0,
   "open_position": null,
-  "last_scan": "0 candidates, 0 passing",
+  "last_scan": "42 candidates, 0 passing",
   "btc": {
     "equity": 103.0432,
     "trend": "up",
@@ -67,10 +67,10 @@
     "closed_count": 0,
     "closed_pnl": 0,
     "last_signal": {
-      "price": 50849.52,
-      "ema75": 48808.49,
-      "ema300": 48000.03,
-      "rsi": 74.72,
+      "price": 50796.55,
+      "ema75": 48863.63,
+      "ema300": 48017.25,
+      "rsi": 72.19,
       "trend_up": true
     }
   },
@@ -165,12 +165,374 @@
       }
     ]
   },
+  "journal": [
+    {
+      "ts": 1798687877.5298553,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687877.5063381,
+      "book": "kronos",
+      "type": "forecast_run",
+      "message": "BTC spot 5.08e+04 forecast24h 4.757e+04 -6.35%\nSOL spot 61.21 forecast24h 58.69 -4.12%\nETH spot 1638 forecast24h 1518 -7.34%"
+    },
+    {
+      "ts": 1798687314.4203596,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687311.3241358,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687310.9217036,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687310.8482957,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687281.820205,
+      "book": "shadow_ab",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687246.5453722,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798687213.4961324,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687210.72927,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687210.4147606,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687210.4010117,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798687152.1038105,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798686627.1616352,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686623.750085,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686617.0052702,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686616.9834762,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686556.6420898,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798686016.7192502,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686013.7584655,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686013.4219325,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798686013.3930528,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798685953.4166956,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798685418.0657184,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798685415.6621606,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798685415.3495674,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798685415.331663,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798685353.6433058,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798684172.8286316,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798684172.8123407,
+      "book": "kronos",
+      "type": "forecast_run",
+      "message": "BTC spot 5.089e+04 forecast24h 4.756e+04 -6.55%\nSOL spot 61.23 forecast24h 58.49 -4.48%\nETH spot 1644 forecast24h 1534 -6.73%"
+    },
+    {
+      "ts": 1798683941.641154,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683938.950542,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683938.5307386,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683938.5133388,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683881.2230465,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798683864.9393122,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683864.9150586,
+      "book": "kronos",
+      "type": "forecast_run",
+      "message": "BTC spot 5.085e+04 forecast24h 4.711e+04 -7.36%\nSOL spot 61.21 forecast24h 58.09 -5.10%\nETH spot 1644 forecast24h 1503 -8.57%"
+    },
+    {
+      "ts": 1798683624.7946696,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683621.8710208,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683621.5828047,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683621.5596104,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683596.0221663,
+      "book": "shadow_ab",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683561.4518974,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798683042.459431,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683039.273534,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683038.900906,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683038.876868,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798683013.1628788,
+      "book": "shadow_ab",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798682979.040686,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798682047.092433,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798682047.0764549,
+      "book": "kronos",
+      "type": "forecast_run",
+      "message": "BTC spot 5.073e+04 forecast24h 4.78e+04 -5.77%\nSOL spot 61 forecast24h 58.59 -3.94%\nETH spot 1640 forecast24h 1519 -7.39%"
+    },
+    {
+      "ts": 1798681814.7650094,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798681811.0708644,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798681811.0507815,
+      "book": "pump_shadow",
+      "type": "event",
+      "message": "PUMP SHADOW CLOSE EVERGO BANK_ALL_+15% +21.1% pnl $+5.27 equity $57.07"
+    },
+    {
+      "ts": 1798681810.0867124,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798681809.3929858,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798681809.370004,
+      "book": "shadow_8coin",
+      "type": "event",
+      "message": "WIF OPEN $25 @ $0.1191 tp +5% sl -5% friction 0.3372%"
+    },
+    {
+      "ts": 1798681789.5640128,
+      "book": "shadow_ab",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798681755.4444048,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798680258.8508964,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
+    }
+  ],
   "scalp": {
     "equity": 2.92,
     "position": null,
     "closed": 4,
     "wins": 0
   },
-  "updated": "Dec 30 09:23 PM ET",
-  "updated_ts": 1798683781
+  "updated": "Dec 30 10:33 PM ET",
+  "updated_ts": 1798688020
 }
