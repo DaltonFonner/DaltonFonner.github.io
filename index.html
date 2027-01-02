@@ -182,6 +182,13 @@
   </div>
 
 
+
+  <div class="card" id="quantCard">
+    <h2>🛠 Quant Fix List + Batch 2 <span class="badge grey">proof before size · shadow only</span></h2>
+    <div id="quantBody"><div class="empty">Loading…</div></div>
+    <div class="note">Proof ladder, fee drag, breadth, cap scaling, funding carry, pairs z-scores, regime filter, Kelly sizing. Research only — no orders. Past performance does not guarantee future results.</div>
+  </div>
+
   <div class="card" id="journalCard">
     <h2>📓 Shadow Journal <span class="badge grey">scrollable log</span></h2>
     <div id="journalLog" class="scroll-log"><div class="empty">Loading…</div></div>
@@ -410,6 +417,24 @@ function renderShadow(d){
     rows;
 }
 
+
+
+function renderQuant(d){
+  const q = d.quant; if (!q || q.error) return;
+  const p = q.fixlist.proof_ladder, b = q.batch2 || {};
+  const fund = b.funding ? Object.entries(b.funding).map(([k,v])=>`${k} ${v.funding_annualized_pct>=0?"+":""}${v.funding_annualized_pct}%`).join(" · ") : "—";
+  const pairs = b.pairs ? Object.entries(b.pairs).map(([k,v])=>`${k} z=${v.z}`).join(" · ") : "—";
+  const r = b.regime || {}, k = b.kelly || {};
+  $("quantBody").innerHTML =
+    `<div class="row"><span class="k">Proof ladder</span><span class="v">${p.closes}/20 closes · ${p.wins}W/${p.losses}L · net ${fmt(p.net_fake)} fake · EV ${p.ev_per_trade_pct}%/trade → ${p.status}</span></div>` +
+    `<div class="row"><span class="k">Fee drag</span><span class="v">Jupiter ${q.fixlist.fee_drag["cbBTC/Jupiter (current)"].share_of_cycle_edge_pct}% of cycle edge vs Binance.US ${q.fixlist.fee_drag["Binance.US (after recovery)"].share_of_cycle_edge_pct}%</span></div>` +
+    `<div class="row"><span class="k">Breadth</span><span class="v">swing avg d²=${q.fixlist.breadth.swing_avg_d2} · collapsed=${q.fixlist.breadth.collapsed}</span></div>` +
+    `<div class="row"><span class="k">Cap scaling</span><span class="v">$${q.fixlist.cap_scaling.current_hard_cap_usd} hard · unlocked=${q.fixlist.cap_scaling.scaling_unlocked}</span></div>` +
+    `<div class="row"><span class="k">Funding carry/yr</span><span class="v">${fund}</span></div>` +
+    `<div class="row"><span class="k">Pairs</span><span class="v">${pairs}</span></div>` +
+    `<div class="row"><span class="k">Regime</span><span class="v">${r.regime||"—"} DX=${r.adx_proxy_dx} +DI=${r.plus_di} -DI=${r.minus_di} ATR=${r.atr_pct}%</span></div>` +
+    `<div class="row"><span class="k">Kelly size</span><span class="v">$${(k.size_usd||0).toFixed(2)} — ${k.reason||""}</span></div>`;
+}
 
 function renderJournal(d){
   const rows = d.journal || [];
@@ -676,6 +701,7 @@ fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => {
   renderWallet(); renderBankProgress(); renderPnlBadge();
   try { renderProof(d); } catch(e){}
   try { renderShadow(d); } catch(e){}
+  try { renderQuant(d); } catch(e){}
   try { renderJournal(d); } catch(e){}
   try { renderPositionHealth(); } catch(e){}
   try { renderMcCone(d); } catch(e){}

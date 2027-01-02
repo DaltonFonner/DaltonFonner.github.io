@@ -5,7 +5,7 @@
   "wallet": "C5KNYKDJToQ48i6tDnEbcttCm4hQmQfu8icpNziVWi89",
   "wallet_sol": 0.0629,
   "wallet_usdt": 0.0,
-  "wallet_total_usd": 6.09,
+  "wallet_total_usd": 6.06,
   "banked_pnl": -2.0,
   "today_pnl": 0,
   "positions": [],
@@ -37,13 +37,13 @@
   "losses": 2,
   "win_rate": 0.0,
   "open_position": null,
-  "last_scan": "0 candidates, 0 passing",
+  "last_scan": "4 candidates, 0 passing",
   "btc": {
-    "equity": 100.132,
+    "equity": 99.949,
     "trend": "up",
     "holding": true,
     "entry": 47977.31,
-    "equity_9": 9.0119,
+    "equity_9": 8.9954,
     "banked_half": false,
     "closed": 2
   },
@@ -67,10 +67,10 @@
     "closed_count": 0,
     "closed_pnl": 0,
     "last_signal": {
-      "price": 47146.57,
-      "ema75": 49043.58,
-      "ema300": 48410.29,
-      "rsi": 27.02,
+      "price": 46967.34,
+      "ema75": 48895.37,
+      "ema300": 48397.45,
+      "rsi": 26.63,
       "trend_up": true
     }
   },
@@ -133,8 +133,8 @@
   },
   "shadow": {
     "wins": 5,
-    "losses": 6,
-    "net_pnl": -2.23,
+    "losses": 7,
+    "net_pnl": -3.54,
     "open": [
       "ETH",
       "POPCAT"
@@ -143,6 +143,11 @@
       "JUP"
     ],
     "recent": [
+      {
+        "symbol": "POPCAT",
+        "pnl": -1.3,
+        "reason": "STOP"
+      },
       {
         "symbol": "SOL",
         "pnl": -0.84,
@@ -157,374 +162,369 @@
         "symbol": "ETH",
         "pnl": -0.82,
         "reason": "STOP"
-      },
-      {
-        "symbol": "POPCAT",
-        "pnl": 1.28,
-        "reason": "BANK_ALL_+5%"
       }
     ]
   },
   "journal": [
     {
-      "ts": 1798855228.6435952,
+      "ts": 1798865479.0649967,
       "book": "factor_distance",
-      "type": "error",
-      "message": "<urlopen error [Errno 111] Connection refused>"
+      "type": "event",
+      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.41 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.26 \u00b7 farthest BTC-BONK 0.72, ETH-WIF 0.83, BTC-WIF 0.89"
     },
     {
-      "ts": 1798855205.8030567,
+      "ts": 1798865445.2521124,
       "book": "hl_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798855202.630091,
+      "ts": 1798865442.2048335,
       "book": "pump_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798855201.5430417,
+      "ts": 1798865441.346538,
       "book": "copy_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798855201.5319376,
+      "ts": 1798865441.3238146,
       "book": "copy_shadow",
       "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.00% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
     },
     {
-      "ts": 1798855201.5184922,
+      "ts": 1798865441.2980595,
       "book": "shadow_8coin",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798855184.3877752,
+      "ts": 1798865422.0205228,
       "book": "shadow_ab",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798855151.4650953,
+      "ts": 1798865389.2505002,
       "book": "system",
       "type": "bot_restart",
       "message": "telegram_bot scheduler started"
     },
     {
-      "ts": 1798854644.234969,
-      "book": "factor_distance",
-      "type": "event",
-      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.40 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.25 \u00b7 farthest BTC-BONK 0.71, ETH-WIF 0.83, BTC-WIF 0.89"
-    },
-    {
-      "ts": 1798854608.9914255,
+      "ts": 1798865352.5468068,
       "book": "hl_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798854606.4694848,
+      "ts": 1798865349.926049,
       "book": "pump_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798854605.4679763,
+      "ts": 1798865349.1717498,
       "book": "copy_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798854605.4428575,
+      "ts": 1798865349.1600862,
       "book": "copy_shadow",
       "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV +0.00% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
     },
     {
-      "ts": 1798854605.4267182,
+      "ts": 1798865349.1352017,
       "book": "shadow_8coin",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798854590.2650917,
+      "ts": 1798865330.4672797,
       "book": "shadow_ab",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798854557.7232687,
+      "ts": 1798865297.8461063,
       "book": "system",
       "type": "bot_restart",
       "message": "telegram_bot scheduler started"
     },
     {
-      "ts": 1798854029.6880734,
-      "book": "factor_distance",
-      "type": "error",
-      "message": "<urlopen error [Errno 111] Connection refused>"
-    },
-    {
-      "ts": 1798854029.653232,
-      "book": "swing_slow",
-      "type": "event",
-      "message": "RENDER slow-swing skip: <urlopen error [Errno 111] Connection refused>"
-    },
-    {
-      "ts": 1798854029.6388824,
-      "book": "swing_slow",
-      "type": "event",
-      "message": "PYTH slow-swing skip: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>"
-    },
-    {
-      "ts": 1798854013.892925,
-      "book": "hl_shadow",
-      "type": "snapshot",
-      "message": ""
-    },
-    {
-      "ts": 1798854011.8035479,
-      "book": "pump_shadow",
-      "type": "snapshot",
-      "message": ""
-    },
-    {
-      "ts": 1798854010.73998,
-      "book": "copy_shadow",
-      "type": "snapshot",
-      "message": ""
-    },
-    {
-      "ts": 1798854010.705972,
-      "book": "copy_shadow",
-      "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
-    },
-    {
-      "ts": 1798854010.672374,
-      "book": "shadow_8coin",
-      "type": "snapshot",
-      "message": ""
-    },
-    {
-      "ts": 1798853987.17417,
-      "book": "shadow_ab",
-      "type": "snapshot",
-      "message": ""
-    },
-    {
-      "ts": 1798853953.9848382,
-      "book": "system",
-      "type": "bot_restart",
-      "message": "telegram_bot scheduler started"
-    },
-    {
-      "ts": 1798853066.9758003,
+      "ts": 1798864542.5874183,
       "book": "kronos",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798853066.9581306,
+      "ts": 1798864542.5737941,
       "book": "kronos",
       "type": "forecast_run",
-      "message": "BTC spot 4.691e+04 forecast24h 4.669e+04 -0.48%\nSOL spot 57.72 forecast24h 57.11 -1.06%\nETH spot 1540 forecast24h 1537 -0.23%"
+      "message": "BTC spot 4.71e+04 forecast24h 4.673e+04 -0.78%\nSOL spot 57.76 forecast24h 57.6 -0.27%\nETH spot 1536 forecast24h 1535 -0.08%"
     },
     {
-      "ts": 1798852842.348773,
+      "ts": 1798864258.5812185,
       "book": "factor_distance",
       "type": "event",
-      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.40 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.25 \u00b7 farthest BTC-BONK 0.71, ETH-WIF 0.83, BTC-WIF 0.89"
+      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.41 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.26 \u00b7 farthest BTC-BONK 0.72, ETH-WIF 0.83, BTC-WIF 0.89"
     },
     {
-      "ts": 1798852806.799507,
+      "ts": 1798864221.470994,
       "book": "hl_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852803.5342646,
+      "ts": 1798864218.7495606,
       "book": "pump_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852802.707545,
+      "ts": 1798864217.7885993,
       "book": "copy_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852802.6957777,
+      "ts": 1798864217.7725275,
       "book": "copy_shadow",
       "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV +0.00% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
     },
     {
-      "ts": 1798852802.6824226,
+      "ts": 1798864217.7465036,
       "book": "shadow_8coin",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852783.09412,
+      "ts": 1798864196.4785998,
       "book": "shadow_ab",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852749.915785,
+      "ts": 1798864163.3230848,
       "book": "system",
       "type": "bot_restart",
       "message": "telegram_bot scheduler started"
     },
     {
-      "ts": 1798852243.4680295,
-      "book": "factor_distance",
-      "type": "event",
-      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.40 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.25 \u00b7 farthest BTC-BONK 0.71, ETH-WIF 0.83, BTC-WIF 0.89"
+      "ts": 1798863273.8318121,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
     },
     {
-      "ts": 1798852208.073847,
+      "ts": 1798863273.816837,
+      "book": "kronos",
+      "type": "forecast_run",
+      "message": "BTC spot 4.711e+04 forecast24h 4.637e+04 -1.59%\nSOL spot 57.83 forecast24h 57.7 -0.22%\nETH spot 1539 forecast24h 1524 -0.97%"
+    },
+    {
+      "ts": 1798863048.8407311,
+      "book": "factor_distance",
+      "type": "event",
+      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.41 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.26 \u00b7 farthest BTC-BONK 0.72, ETH-WIF 0.83, BTC-WIF 0.89"
+    },
+    {
+      "ts": 1798863014.3141468,
       "book": "hl_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852205.5442567,
+      "ts": 1798863011.6187267,
       "book": "pump_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852204.257711,
+      "ts": 1798863010.7663693,
       "book": "copy_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852204.2265007,
+      "ts": 1798863010.753682,
       "book": "copy_shadow",
       "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV +0.00% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
     },
     {
-      "ts": 1798852204.205042,
+      "ts": 1798863010.7398396,
       "book": "shadow_8coin",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852188.634651,
+      "ts": 1798862992.9545126,
       "book": "shadow_ab",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798852155.4314094,
+      "ts": 1798862959.8420484,
       "book": "system",
       "type": "bot_restart",
       "message": "telegram_bot scheduler started"
     },
     {
-      "ts": 1798851649.9564536,
+      "ts": 1798862466.633259,
+      "book": "factor_distance",
+      "type": "event",
+      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.41 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.26 \u00b7 farthest BTC-BONK 0.72, ETH-WIF 0.83, BTC-WIF 0.89"
+    },
+    {
+      "ts": 1798862431.0394442,
+      "book": "hl_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798862428.245461,
+      "book": "pump_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798862427.1844327,
+      "book": "copy_shadow",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798862427.163619,
+      "book": "copy_shadow",
+      "type": "event",
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV +0.00% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
+    },
+    {
+      "ts": 1798862427.145253,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798862407.518486,
+      "book": "shadow_ab",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798862374.794577,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798861855.4115727,
       "book": "factor_distance",
       "type": "event",
       "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.40 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.25 \u00b7 farthest BTC-BONK 0.71, ETH-WIF 0.83, BTC-WIF 0.88"
     },
     {
-      "ts": 1798851634.0883703,
-      "book": "swing_slow",
-      "type": "event",
-      "message": "SLOW SWING CLOSE ETH -0.1% runner pnl $-0.01 fake equity $99.84"
-    },
-    {
-      "ts": 1798851612.471015,
+      "ts": 1798861819.0683553,
       "book": "hl_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851609.6453805,
+      "ts": 1798861817.1455698,
       "book": "pump_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851608.4767008,
+      "ts": 1798861815.8508663,
       "book": "copy_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851608.4561045,
+      "ts": 1798861815.8384664,
       "book": "copy_shadow",
       "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.20% (min +0.50%)"
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
     },
     {
-      "ts": 1798851608.4324365,
+      "ts": 1798861815.8239005,
       "book": "shadow_8coin",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851586.5308106,
+      "ts": 1798861792.1630557,
       "book": "shadow_ab",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851553.3505023,
+      "ts": 1798861757.9495814,
       "book": "system",
       "type": "bot_restart",
       "message": "telegram_bot scheduler started"
     },
     {
-      "ts": 1798851046.4762306,
+      "ts": 1798861262.47036,
       "book": "factor_distance",
       "type": "event",
-      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.40 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.25 \u00b7 farthest BTC-BONK 0.71, ETH-WIF 0.83, BTC-WIF 0.89"
+      "message": "FACTOR d\u00b2=-ln(\u03c1\u00b2) swing-book avg 0.40 \u00b7 closest AVAX-LINK 0.21, ETH-LINK 0.25, BTC-ETH 0.25 \u00b7 farthest BTC-BONK 0.71, ETH-WIF 0.83, BTC-WIF 0.88"
     },
     {
-      "ts": 1798851031.1002655,
-      "book": "swing_slow",
-      "type": "event",
-      "message": "SLOW SWING OPEN ETH @ 1536 votes 2/3"
-    },
-    {
-      "ts": 1798851009.9810617,
+      "ts": 1798861227.1115308,
       "book": "hl_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851009.9667852,
-      "book": "hl_shadow",
-      "type": "event",
-      "message": "HL SHADOW OPEN SOL LONG $5 x2 @ $57.63"
-    },
-    {
-      "ts": 1798851007.0884264,
+      "ts": 1798861224.561944,
       "book": "pump_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851000.399855,
+      "ts": 1798861223.5911887,
       "book": "copy_shadow",
       "type": "snapshot",
       "message": ""
     },
     {
-      "ts": 1798851000.3877656,
+      "ts": 1798861223.5799289,
       "book": "copy_shadow",
       "type": "event",
-      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.20% (min +0.50%)"
+      "message": "ETH copy SKIPPED: EV gate \u2014 EV -0.01% = win_prob 53.1% (2/3 shadow wins blended w/ 45% prior) x +3% - 46.9% x -3% - friction 0.19% (min +0.50%)"
+    },
+    {
+      "ts": 1798861223.5595543,
+      "book": "shadow_8coin",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798861206.0142195,
+      "book": "shadow_ab",
+      "type": "snapshot",
+      "message": ""
+    },
+    {
+      "ts": 1798861172.1545048,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
+    {
+      "ts": 1798860277.2620034,
+      "book": "kronos",
+      "type": "snapshot",
+      "message": ""
     }
   ],
   "scalp": {
@@ -533,6 +533,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Jan 01 09:06 PM ET",
-  "updated_ts": 1798855608
+  "updated": "Jan 01 11:53 PM ET",
+  "updated_ts": 1798865622
 }
