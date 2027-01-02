@@ -165,7 +165,139 @@
       }
     ]
   },
+  "quant": {
+    "fixlist": {
+      "proof_ladder": {
+        "closes": 12,
+        "wins": 5,
+        "losses": 7,
+        "net_fake": -3.54,
+        "ev_per_trade_pct": -0.74,
+        "status": "PROVING",
+        "action": "12/20 closes; keep shadow, no copy-live"
+      },
+      "fee_drag": {
+        "cbBTC/Jupiter (current)": {
+          "round_trip_pct": 0.24,
+          "share_of_cycle_edge_pct": 10.3
+        },
+        "Binance.US (after recovery)": {
+          "round_trip_pct": 0.02,
+          "share_of_cycle_edge_pct": 0.9
+        },
+        "Coinbase Advanced": {
+          "round_trip_pct": 0.8,
+          "share_of_cycle_edge_pct": 34.2
+        }
+      },
+      "breadth": {
+        "swing_avg_d2": 0.4085,
+        "collapsed": false,
+        "closest_pairs": [
+          [
+            "AVAX-LINK",
+            0.21
+          ],
+          [
+            "ETH-LINK",
+            0.25
+          ],
+          [
+            "BTC-ETH",
+            0.26
+          ]
+        ],
+        "rule": "d2<0.50 = one bet for sizing; collapse pause avg d2<0.25, recover >0.35"
+      },
+      "cap_scaling": {
+        "current_hard_cap_usd": 5.0,
+        "equity_usd": 6.27,
+        "scaled_cap_usd": 5.0,
+        "scaling_unlocked": false,
+        "rule": "cap = 80% equity only after GRADUATE; otherwise $5 hard cap"
+      },
+      "infra": {
+        "heartbeat_age_sec": 15.0,
+        "healthy": true,
+        "fix": "Oracle VPS + 1-min watchdog (pending Dalton signup/IP)"
+      },
+      "shovel": {
+        "scanner_100_users_net_usd": 67,
+        "scanner_1000_users_net_usd": 670,
+        "btc_compounding_3y_median_usd": 9.71,
+        "note": "100 passes ~= a decade of compounding at current bankroll, zero market risk"
+      },
+      "meme": "capped $1 experiment only; live record 0W/2 rugs; no size-up without proof"
+    },
+    "batch2": {
+      "funding": {
+        "BTC": {
+          "funding_hourly_pct": 0.00015,
+          "funding_annualized_pct": 1.28,
+          "mark": 46992.0,
+          "carry_side": "long spot/short perp"
+        },
+        "ETH": {
+          "funding_hourly_pct": -0.00021,
+          "funding_annualized_pct": -1.81,
+          "mark": 1534.39,
+          "carry_side": "short spot/long perp"
+        },
+        "SOL": {
+          "funding_hourly_pct": 8e-05,
+          "funding_annualized_pct": 0.69,
+          "mark": 57.7164,
+          "carry_side": "long spot/short perp"
+        },
+        "AVAX": {
+          "funding_hourly_pct": -0.00181,
+          "funding_annualized_pct": -15.88,
+          "mark": 5.3125,
+          "carry_side": "short spot/long perp"
+        }
+      },
+      "pairs": {
+        "ETH/SOL": {
+          "z": 0.92,
+          "n_hours": 168,
+          "signal": "no trade (|z|<=2)"
+        },
+        "BTC/ETH": {
+          "z": -1.75,
+          "n_hours": 168,
+          "signal": "no trade (|z|<=2)"
+        },
+        "AVAX/LINK": {
+          "z": 0.87,
+          "n_hours": 168,
+          "signal": "no trade (|z|<=2)"
+        }
+      },
+      "regime": {
+        "adx_proxy_dx": 69.1,
+        "plus_di": 7.3,
+        "minus_di": 40.1,
+        "atr_pct": 0.91,
+        "vol_24h_hourly_pct": 0.606,
+        "regime": "TREND",
+        "rule": "trend entries only in TREND; CHOP = sit out (whipsaw zone)"
+      },
+      "kelly": {
+        "ev_per_trade_pct": -0.74,
+        "full_kelly": -3.733,
+        "quarter_kelly_capped": 0.0,
+        "size_usd": 0.0,
+        "reason": "negative EV -> size zero (math enforces the gate)"
+      }
+    }
+  },
   "journal": [
+    {
+      "ts": 1798865692.25901,
+      "book": "system",
+      "type": "bot_restart",
+      "message": "telegram_bot scheduler started"
+    },
     {
       "ts": 1798865479.0649967,
       "book": "factor_distance",
@@ -519,12 +651,6 @@
       "book": "system",
       "type": "bot_restart",
       "message": "telegram_bot scheduler started"
-    },
-    {
-      "ts": 1798860277.2620034,
-      "book": "kronos",
-      "type": "snapshot",
-      "message": ""
     }
   ],
   "scalp": {
@@ -533,6 +659,6 @@
     "closed": 4,
     "wins": 0
   },
-  "updated": "Jan 01 11:53 PM ET",
-  "updated_ts": 1798865622
+  "updated": "Jan 01 11:54 PM ET",
+  "updated_ts": 1798865699
 }
